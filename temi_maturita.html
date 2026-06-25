@@ -1201,1556 +1201,1572 @@
          JAVASCRIPT — APPLICATION LOGIC
          ═══════════════════════════════════════════════════════════ -->
     <script>
-    (function () {
-        'use strict';
+        (function () {
+            'use strict';
 
-        /* ═══════════════════════════════════════
-           DEFAULT TOPICS
-           ═══════════════════════════════════════ */
-        const defaultTopics = [
-            { id: 1, emoji: '🔐', name: 'Crittografia e Inconscio',
-              sistemi: '- Crittografia simmetrica e asimmetrica\n- Funzioni Hash e Firme Digitali\n- Sicurezza e confidenzialità',
-              inglese: '- Alan Turing and the Enigma machine\n- Cryptography\n- Artificial Intelligence',
-              italiano: '- Italo Svevo e la psicoanalisi\n- L\'indagine del lato nascosto della mente\n- La Coscienza di Zeno',
-              info: '- Gestione sessioni in PHP\n- Validazione input\n- Sicurezza password nei DBMS',
-              teoria: 'L\'esigenza di nascondere e proteggere l\'informazione è antica, ma trova la sua massima espressione matematica nella crittografia moderna studiata in Sistemi. Alan Turing, figura chiave nel decifrare Enigma (Inglese), pone le basi dell\'informatica. Parallelamente, in letteratura, Italo Svevo affronta un altro tipo di \"crittografia\": quella dell\'inconscio umano, dove verità e bugie si mescolano nell\'inetto. A livello pratico, la protezione dei dati si implementa nello sviluppo lato server (Informatica) per proteggere le identità digitali.' },
-            { id: 2, emoji: '🌐', name: 'Reti e Incomunicabilità',
-              sistemi: '- Modello OSI e TCP/IP\n- Protocollo HTTP e livello applicativo\n- VLAN e segmentazione',
-              inglese: '- Communication networks\n- Types of networks (LAN, WAN)\n- The Internet and Social networks',
-              italiano: '- Luigi Pirandello: l\'incomunicabilità e la maschera\n- Eugenio Montale: isolamento nell\'epoca moderna',
-              info: '- Architettura Client/Server\n- Connessioni PHP-MySQL\n- Metodi GET e POST',
-              teoria: 'Paradossalmente, l\'epoca che ha inventato le infrastrutture di comunicazione più potenti della storia (Internet, TCP/IP, HTTP) è anche l\'epoca dell\'estrema solitudine. Pirandello e Montale denunciano l\'incapacità dell\'uomo di comunicare in modo autentico. Nel mondo informatico, la comunicazione è invece perfetta, regolata da rigidi protocolli e architetture (Client/Server in PHP), creando un contrasto tra la fallibilità umana e la precisione della macchina.' },
-            { id: 3, emoji: '👁️', name: 'Controllo e Totalitarismo',
-              sistemi: '- Sicurezza perimetrale, DMZ, Firewall\n- Autenticazione AAA\n- Hardening dei sistemi',
-              inglese: '- Computer threats (Malware, hackers)\n- Computer protection\n- Profile of a hacker',
-              italiano: '- Primo Levi: Se questo è un uomo\n- L\'annullamento dell\'individuo',
-              info: '- Basi di dati relazionali\n- Linguaggio SQL (DDL e DML)\n- Gestione transazioni',
-              teoria: 'Il controllo capillare dei dati è alla base dell\'informatica (DBMS relazionali, SQL). Quando il controllo assoluto viene applicato alla società, si generano i totalitarismi. Primo Levi descrive la trasformazione dell\'uomo in un mero \"numero\". Oggi, la difesa della nostra identità passa attraverso la sicurezza dei sistemi (DMZ, Firewall, AAA) contro minacce esterne (Hacker, Malware).' },
-            { id: 4, emoji: '⚙️', name: 'Progresso e Macchine',
-              sistemi: '- Fondamenti di networking\n- Evoluzione infrastrutture di rete\n- Cablaggio e topologie',
-              inglese: '- Ada Lovelace, first programmer\n- Federico Faggin e Intel 4004\n- New frontiers of ICT',
-              italiano: '- F.T. Marinetti e il Futurismo\n- Manifesto del Futurismo\n- Esaltazione della macchina',
-              info: '- Sistemi informativi e informatici\n- Ciclo di vita del software\n- Progettazione e implementazione',
-              teoria: 'L\'esaltazione futurista per la macchina e la velocità ha anticipato l\'era digitale. Ada Lovelace e Federico Faggin (Inglese) rappresentano i pionieri di questo progresso. Lo sviluppo dei sistemi informatici segue cicli di vita rigorosi (Informatica) per creare infrastrutture sempre più veloci. Il Futurismo di Marinetti celebrava questa rivoluzione, sebbene spesso ignorasse i pericoli di un\'innovazione priva di freni etici.' },
-            { id: 5, emoji: '👤', name: 'Lavoro e Automazione',
-              sistemi: '- Subnetting e ottimizzazione\n- Pianificazione indirizzamento IP\n- Calcolo host e sottoreti',
-              inglese: '- ICT and work\n- Jobs in ICT\n- ICT and the environment',
-              italiano: '- Giovanni Verga (Verismo)\n- Rosso Malpelo: sfruttamento\n- Il ciclo dei vinti',
-              info: '- Normalizzazione tabelle (1NF-3NF)\n- Algebra relazionale\n- Automazione PHP lato server',
-              teoria: 'L\'introduzione della tecnologia nel mondo del lavoro (ICT and work) ha rivoluzionato i processi produttivi. L\'informatica mira alla massima ottimizzazione: normalizzazione dei database e subnetting delle reti. Tuttavia, questa corsa all\'efficienza rievoca il tema dello sfruttamento lavorativo affrontato da Verga in \"Rosso Malpelo\", sollevando questioni di educazione civica e diritti dei lavoratori.' },
-            { id: 6, emoji: '🧠', name: 'Memoria e Identità Digitale',
-              sistemi: '- Sicurezza dei sistemi\n- Autenticazione e AAA\n- Hardening e patching',
-              inglese: '- Computer memory\n- Primary and secondary storage\n- Databases',
-              italiano: '- Giuseppe Ungaretti: L\'Allegria\n- La memoria della guerra\n- Poetica del frammento',
-              info: '- Modello E/R\n- Schema logico e tabelle\n- Transazioni e integrità dei dati',
-              teoria: 'La memoria è un tema centrale tanto nell\'informatica quanto nella letteratura. I sistemi di storage e i database (Informatica, Inglese) conservano dati con precisione meccanica, mentre Ungaretti affida alla poesia il compito di preservare la memoria emotiva della guerra. La sicurezza dei sistemi (Sistemi) protegge questa memoria digitale, proprio come la scrittura preserva quella umana.' },
-            { id: 7, emoji: '🎭', name: 'Maschere e Autenticazione',
-              sistemi: '- Firme Digitali e Certificati\n- Crittografia asimmetrica\n- Certification Authority',
-              inglese: '- Computer protection\n- Cryptography\n- Profile of a hacker',
-              italiano: '- Luigi Pirandello: Uno, nessuno e centomila\n- La maschera e la frammentazione dell\'io\n- Il Fu Mattia Pascal',
-              info: '- Gestione delle sessioni PHP\n- Validazione dell\'input\n- Autenticazione utenti',
-              teoria: 'Pirandello esplora la frammentazione dell\'identità e il concetto di \"maschera\" che ogni individuo indossa. Nell\'informatica moderna, l\'autenticazione digitale (firme digitali, certificati, sessioni PHP) serve proprio a garantire che dietro una \"maschera\" digitale ci sia l\'identità corretta. Un parallelo affascinante tra crisi dell\'io pirandelliana e sicurezza informatica.' },
-            { id: 8, emoji: '🌿', name: 'Natura e Virtualizzazione',
-              sistemi: '- Cloud computing\n- Virtualizzazione delle reti\n- VLAN e segmentazione',
-              inglese: '- ICT and the environment\n- Cloud computing\n- New frontiers of ICT',
-              italiano: '- Giovanni Pascoli: Il fanciullino\n- Simbolismo naturale in Myricae\n- Il nido e la natura',
-              info: '- Ciclo di vita del software\n- Sistemi informativi\n- Evoluzione delle architetture',
-              teoria: 'Pascoli cercava nella natura un rifugio dal progresso, celebrando il \"nido\" e il simbolismo naturale. Oggi, il cloud computing e la virtualizzazione (Sistemi, Inglese) creano \"nidi digitali\" dove i dati sono protetti. Il ciclo di vita del software (Informatica) imita i cicli naturali, mostrando come la tecnologia possa integrarsi con una visione ecologica del mondo (ICT and the environment).' }
-        ];
-
-        /* ═══════════════════════════════════════
-           APP STATE
-           ═══════════════════════════════════════ */
-        const APP = {
-            topics: [],
-            flashcardState: { currentIndex: 0, order: [], filter: 'all' },
-            theme: 'dark',
-            activeTopicId: null,
-            lastVisitedId: null,
-            searchQuery: '',
-            activeSubjects: new Set(),
-            searchDebounce: null,
-            quiz: { total: 0, score: 0, correctId: null, maxQuestions: 10, currentQ: 0, subject: 'all', currentSubject: null },
-            quizHistory: [],
-            simState: { phase: null, topicId: null, durationA: 30, durationBC: 2, practice: false, startTime: null, timerId: null, notes: '', format: 'A', questions: [], currentQuestionIndex: 0 },
-            simHistory: [],
-            progress: { subjectStats: {} },
-            activityLog: []
-        };
-
-        /* ═══════════════════════════════════════
-           DATA PERSISTENCE
-           ═══════════════════════════════════════ */
-        function saveData() {
-            localStorage.setItem('maturitapp_topics', JSON.stringify(APP.topics));
-            localStorage.setItem('maturitapp_progress', JSON.stringify(APP.progress));
-            localStorage.setItem('maturitapp_sim_history', JSON.stringify(APP.simHistory));
-            localStorage.setItem('maturitapp_quiz_history', JSON.stringify(APP.quizHistory));
-            localStorage.setItem('maturitapp_activity', JSON.stringify(APP.activityLog.slice(-50)));
-            localStorage.setItem('maturitapp_lastVisited', String(APP.lastVisitedId || ''));
-        }
-
-        function saveSession() {
-            sessionStorage.setItem('maturitapp_fc', JSON.stringify(APP.flashcardState));
-        }
-
-        function reindex() {
-            APP.topics.forEach((t, i) => t.id = i + 1);
-            saveData();
-        }
-
-        function loadData() {
-            const saved = localStorage.getItem('maturitapp_topics');
-            if (saved) { try { APP.topics = JSON.parse(saved); } catch (e) { APP.topics = []; } }
-            if (!APP.topics.length) APP.topics = JSON.parse(JSON.stringify(defaultTopics));
-            APP.topics.forEach(t => { if (!t.createdAt) t.createdAt = Date.now(); });
-            reindex();
-
-            APP.lastVisitedId = parseInt(localStorage.getItem('maturitapp_lastVisited')) || null;
-
-            const fc = sessionStorage.getItem('maturitapp_fc');
-            if (fc) { try { APP.flashcardState = JSON.parse(fc); } catch (e) { } }
-            if (!APP.flashcardState.order || APP.flashcardState.order.length !== APP.topics.length) {
-                APP.flashcardState.order = APP.topics.map(t => t.id);
-                APP.flashcardState.currentIndex = 0;
-                saveSession();
-            }
-
-            const th = localStorage.getItem('maturitapp_theme');
-            if (th) { APP.theme = th; document.documentElement.setAttribute('data-theme', th); updateThemeIcon(); }
-
-            const pr = localStorage.getItem('maturitapp_progress');
-            if (pr) { try { APP.progress = JSON.parse(pr); } catch (e) { APP.progress = { subjectStats: {} }; } }
-            if (!APP.progress.subjectStats) {
-                APP.progress.subjectStats = { sistemi: { correct: 0, total: 0 }, inglese: { correct: 0, total: 0 }, italiano: { correct: 0, total: 0 }, info: { correct: 0, total: 0 } };
-            }
-
-            const sh = localStorage.getItem('maturitapp_sim_history');
-            if (sh) { try { APP.simHistory = JSON.parse(sh); } catch (e) { APP.simHistory = []; } }
-
-            const qh = localStorage.getItem('maturitapp_quiz_history');
-            if (qh) { try { APP.quizHistory = JSON.parse(qh); } catch (e) { APP.quizHistory = []; } }
-
-            const al = localStorage.getItem('maturitapp_activity');
-            if (al) { try { APP.activityLog = JSON.parse(al); } catch (e) { APP.activityLog = []; } }
-        }
-
-        /* ═══════════════════════════════════════
-           UTILITY FUNCTIONS
-           ═══════════════════════════════════════ */
-        function escapeHtml(s) {
-            if (!s) return '';
-            return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-        }
-
-        function highlightText(text, query) {
-            if (!query) return escapeHtml(text);
-            const escaped = escapeHtml(text);
-            const q = escapeHtml(query).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            return escaped.replace(new RegExp(`(${q})`, 'gi'), '<mark>$1</mark>');
-        }
-
-        function formatBullets(text) {
-            if (!text) return '';
-            const lines = text.split('\n');
-            let html = '', inUl = false;
-            lines.forEach(l => {
-                const t = l.trim();
-                if (t.startsWith('-') || t.startsWith('•')) {
-                    if (!inUl) { html += '<ul>'; inUl = true; }
-                    html += `<li>${t.substring(1).trim()}</li>`;
-                } else if (t) {
-                    if (inUl) { html += '</ul>'; inUl = false; }
-                    html += `<p>${t}</p>`;
-                }
-            });
-            if (inUl) html += '</ul>';
-            return html;
-        }
-
-        function formatTheory(text) {
-            if (!text) return '';
-            return text.split('\n').filter(p => p.trim()).map(p => `<p style="margin-bottom:10px;">${p}</p>`).join('');
-        }
-
-        function timeAgo(ts) {
-            if (!ts) return '';
-            const diff = Date.now() - ts;
-            const mins = Math.floor(diff / 60000);
-            if (mins < 1) return 'Adesso';
-            if (mins < 60) return `${mins} min fa`;
-            const hours = Math.floor(mins / 60);
-            if (hours < 24) return `${hours}h fa`;
-            const days = Math.floor(hours / 24);
-            if (days === 1) return 'Ieri';
-            if (days < 7) return `${days} giorni fa`;
-            return new Date(ts).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' });
-        }
-
-        function formatDuration(secs) {
-            const m = Math.floor(secs / 60);
-            const s = secs % 60;
-            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-        }
-
-        function logActivity(type, message) {
-            APP.activityLog.push({ type, message, ts: Date.now() });
-            if (APP.activityLog.length > 50) APP.activityLog = APP.activityLog.slice(-50);
-            saveData();
-        }
-
-        /* ═══════════════════════════════════════
-           TOAST NOTIFICATIONS
-           ═══════════════════════════════════════ */
-        function showToast(msg, type = 'info') {
-            const c = document.getElementById('toast-container');
-            const t = document.createElement('div');
-            t.className = 'toast glass-panel fade-in';
-            const bgMap = { success: 'var(--success)', error: 'var(--danger)', info: 'var(--primary)', warning: 'var(--warning)' };
-            t.style.background = bgMap[type] || bgMap.info;
-            t.style.color = type === 'warning' ? '#000' : '#fff';
-            const iconMap = { success: 'check-circle', error: 'warning-circle', info: 'info', warning: 'warning-circle' };
-            t.innerHTML = `<i class="ph ph-${iconMap[type] || 'info'}"></i> ${msg}`;
-            c.appendChild(t);
-            setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateY(20px)'; setTimeout(() => t.remove(), 350); }, 2800);
-        }
-
-        /* ═══════════════════════════════════════
-           CONFIRM DIALOG
-           ═══════════════════════════════════════ */
-        function showConfirm(title, message, onConfirm) {
-            document.getElementById('confirm-title').textContent = title;
-            document.getElementById('confirm-message').textContent = message;
-            const btn = document.getElementById('confirm-action-btn');
-            const newBtn = btn.cloneNode(true);
-            btn.parentNode.replaceChild(newBtn, btn);
-            newBtn.id = 'confirm-action-btn';
-            newBtn.onclick = () => { onConfirm(); document.getElementById('confirm-dialog').close(); };
-            document.getElementById('confirm-dialog').showModal();
-        }
-
-        /* ═══════════════════════════════════════
-           NAVIGATION
-           ═══════════════════════════════════════ */
-        function navigate(view) {
-            document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
-            const v = document.getElementById(`view-${view}`);
-            if (v) v.classList.add('active');
-            document.querySelectorAll('.nav-item[data-view]').forEach(b => { b.classList.remove('active'); b.removeAttribute('aria-current'); });
-            const nb = document.querySelector(`.nav-item[data-view="${view}"]`);
-            if (nb) { nb.classList.add('active'); nb.setAttribute('aria-current', 'page'); }
-            document.getElementById('app-sidebar').classList.remove('open');
-            document.getElementById('sidebar-overlay').classList.remove('open');
-
-            if (view === 'home') renderHome();
-            if (view === 'browse') renderBrowseList();
-            if (view === 'flashcards') renderFlashcardView();
-            if (view === 'quiz') showQuizSetup();
-            if (view === 'simulation') renderSimulationView();
-            if (view === 'stats') renderStatsView();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function toggleSidebar() {
-            const sb = document.getElementById('app-sidebar');
-            const ov = document.getElementById('sidebar-overlay');
-            sb.classList.toggle('open');
-            ov.classList.toggle('open');
-            document.querySelector('.hamburger-btn').setAttribute('aria-expanded', sb.classList.contains('open'));
-        }
-
-        /* ═══════════════════════════════════════
-           THEME
-           ═══════════════════════════════════════ */
-        function toggleTheme() {
-            APP.theme = APP.theme === 'dark' ? 'light' : 'dark';
-            document.documentElement.setAttribute('data-theme', APP.theme);
-            localStorage.setItem('maturitapp_theme', APP.theme);
-            updateThemeIcon();
-        }
-
-        function updateThemeIcon() {
-            const icon = document.getElementById('theme-icon');
-            const label = document.getElementById('theme-label');
-            if (APP.theme === 'dark') {
-                icon.classList.remove('ph-sun'); icon.classList.add('ph-moon');
-                if (label) label.textContent = 'Tema Scuro';
-            } else {
-                icon.classList.remove('ph-moon'); icon.classList.add('ph-sun');
-                if (label) label.textContent = 'Tema Chiaro';
-            }
-        }
-
-        /* ═══════════════════════════════════════
-           HOME — RENDER DINAMICO
-           ═══════════════════════════════════════ */
-        function renderHome() {
-            document.getElementById('stat-topics').textContent = APP.topics.length;
-            const prog = APP.topics.length ? Math.round((APP.flashcardState.currentIndex / APP.topics.length) * 100) : 0;
-            document.getElementById('stat-progress').textContent = prog + '%';
-            const quizHistory = JSON.parse(localStorage.getItem('maturitapp_quiz_history') || '[]');
-            document.getElementById('stat-quiz').textContent = quizHistory.length;
-            document.getElementById('stat-sim').textContent = APP.simHistory.length;
-
-            const badge = document.getElementById('sim-count-badge');
-            if (APP.simHistory.length > 0) {
-                badge.style.display = 'inline';
-                badge.textContent = APP.simHistory.length;
-            } else {
-                badge.style.display = 'none';
-            }
-        }
-
-        /* ═══════════════════════════════════════
-           STATISTICHE
-           ═══════════════════════════════════════ */
-        function renderStatsView() {
-            const container = document.getElementById('subject-scores-container');
-            const subjects = [
-                { key: 'sistemi', label: 'Sistemi e Reti', color: 'var(--color-sistemi)' },
-                { key: 'inglese', label: 'Inglese', color: 'var(--color-inglese)' },
-                { key: 'italiano', label: 'Italiano', color: 'var(--color-italiano)' },
-                { key: 'info', label: 'Informatica', color: 'var(--color-info)' }
+            /* ═══════════════════════════════════════
+               DEFAULT TOPICS
+               ═══════════════════════════════════════ */
+            const defaultTopics = [
+                { id: 1, emoji: '🔐', name: 'Crittografia e Inconscio',
+                  sistemi: '- Crittografia simmetrica e asimmetrica\n- Funzioni Hash e Firme Digitali\n- Sicurezza e confidenzialità',
+                  inglese: '- Alan Turing and the Enigma machine\n- Cryptography\n- Artificial Intelligence',
+                  italiano: '- Italo Svevo e la psicoanalisi\n- L\'indagine del lato nascosto della mente\n- La Coscienza di Zeno',
+                  info: '- Gestione sessioni in PHP\n- Validazione input\n- Sicurezza password nei DBMS',
+                  teoria: 'L\'esigenza di nascondere e proteggere l\'informazione è antica, ma trova la sua massima espressione matematica nella crittografia moderna studiata in Sistemi. Alan Turing, figura chiave nel decifrare Enigma (Inglese), pone le basi dell\'informatica. Parallelamente, in letteratura, Italo Svevo affronta un altro tipo di "crittografia": quella dell\'inconscio umano, dove verità e bugie si mescolano nell\'inetto. A livello pratico, la protezione dei dati si implementa nello sviluppo lato server (Informatica) per proteggere le identità digitali.' },
+                { id: 2, emoji: '🌐', name: 'Reti e Incomunicabilità',
+                  sistemi: '- Modello OSI e TCP/IP\n- Protocollo HTTP e livello applicativo\n- VLAN e segmentazione',
+                  inglese: '- Communication networks\n- Types of networks (LAN, WAN)\n- The Internet and Social networks',
+                  italiano: '- Luigi Pirandello: l\'incomunicabilità e la maschera\n- Eugenio Montale: isolamento nell\'epoca moderna',
+                  info: '- Architettura Client/Server\n- Connessioni PHP-MySQL\n- Metodi GET e POST',
+                  teoria: 'Paradossalmente, l\'epoca che ha inventato le infrastrutture di comunicazione più potenti della storia (Internet, TCP/IP, HTTP) è anche l\'epoca dell\'estrema solitudine. Pirandello e Montale denunciano l\'incapacità dell\'uomo di comunicare in modo autentico. Nel mondo informatico, la comunicazione è invece perfetta, regolata da rigidi protocolli e architetture (Client/Server in PHP), creando un contrasto tra la fallibilità umana e la precisione della macchina.' },
+                { id: 3, emoji: '👁️', name: 'Controllo e Totalitarismo',
+                  sistemi: '- Sicurezza perimetrale, DMZ, Firewall\n- Autenticazione AAA\n- Hardening dei sistemi',
+                  inglese: '- Computer threats (Malware, hackers)\n- Computer protection\n- Profile of a hacker',
+                  italiano: '- Primo Levi: Se questo è un uomo\n- L\'annullamento dell\'individuo',
+                  info: '- Basi di dati relazionali\n- Linguaggio SQL (DDL e DML)\n- Gestione transazioni',
+                  teoria: 'Il controllo capillare dei dati è alla base dell\'informatica (DBMS relazionali, SQL). Quando il controllo assoluto viene applicato alla società, si generano i totalitarismi. Primo Levi descrive la trasformazione dell\'uomo in un mero "numero". Oggi, la difesa della nostra identità passa attraverso la sicurezza dei sistemi (DMZ, Firewall, AAA) contro minacce esterne (Hacker, Malware).' },
+                { id: 4, emoji: '⚙️', name: 'Progresso e Macchine',
+                  sistemi: '- Fondamenti di networking\n- Evoluzione infrastrutture di rete\n- Cablaggio e topologie',
+                  inglese: '- Ada Lovelace, first programmer\n- Federico Faggin e Intel 4004\n- New frontiers of ICT',
+                  italiano: '- F.T. Marinetti e il Futurismo\n- Manifesto del Futurismo\n- Esaltazione della macchina',
+                  info: '- Sistemi informativi e informatici\n- Ciclo di vita del software\n- Progettazione e implementazione',
+                  teoria: 'L\'esaltazione futurista per la macchina e la velocità ha anticipato l\'era digitale. Ada Lovelace e Federico Faggin (Inglese) rappresentano i pionieri di questo progresso. Lo sviluppo dei sistemi informatici segue cicli di vita rigorosi (Informatica) per creare infrastrutture sempre più veloci. Il Futurismo di Marinetti celebrava questa rivoluzione, sebbene spesso ignorasse i pericoli di un\'innovazione priva di freni etici.' },
+                { id: 5, emoji: '👤', name: 'Lavoro e Automazione',
+                  sistemi: '- Subnetting e ottimizzazione\n- Pianificazione indirizzamento IP\n- Calcolo host e sottoreti',
+                  inglese: '- ICT and work\n- Jobs in ICT\n- ICT and the environment',
+                  italiano: '- Giovanni Verga (Verismo)\n- Rosso Malpelo: sfruttamento\n- Il ciclo dei vinti',
+                  info: '- Normalizzazione tabelle (1NF-3NF)\n- Algebra relazionale\n- Automazione PHP lato server',
+                  teoria: 'L\'introduzione della tecnologia nel mondo del lavoro (ICT and work) ha rivoluzionato i processi produttivi. L\'informatica mira alla massima ottimizzazione: normalizzazione dei database e subnetting delle reti. Tuttavia, questa corsa all\'efficienza rievoca il tema dello sfruttamento lavorativo affrontato da Verga in "Rosso Malpelo", sollevando questioni di educazione civica e diritti dei lavoratori.' },
+                { id: 6, emoji: '🧠', name: 'Memoria e Identità Digitale',
+                  sistemi: '- Sicurezza dei sistemi\n- Autenticazione e AAA\n- Hardening e patching',
+                  inglese: '- Computer memory\n- Primary and secondary storage\n- Databases',
+                  italiano: '- Giuseppe Ungaretti: L\'Allegria\n- La memoria della guerra\n- Poetica del frammento',
+                  info: '- Modello E/R\n- Schema logico e tabelle\n- Transazioni e integrità dei dati',
+                  teoria: 'La memoria è un tema centrale tanto nell\'informatica quanto nella letteratura. I sistemi di storage e i database (Informatica, Inglese) conservano dati con precisione meccanica, mentre Ungaretti affida alla poesia il compito di preservare la memoria emotiva della guerra. La sicurezza dei sistemi (Sistemi) protegge questa memoria digitale, proprio come la scrittura preserva quella umana.' },
+                { id: 7, emoji: '🎭', name: 'Maschere e Autenticazione',
+                  sistemi: '- Firme Digitali e Certificati\n- Crittografia asimmetrica\n- Certification Authority',
+                  inglese: '- Computer protection\n- Cryptography\n- Profile of a hacker',
+                  italiano: '- Luigi Pirandello: Uno, nessuno e centomila\n- La maschera e la frammentazione dell\'io\n- Il Fu Mattia Pascal',
+                  info: '- Gestione delle sessioni PHP\n- Validazione dell\'input\n- Autenticazione utenti',
+                  teoria: 'Pirandello esplora la frammentazione dell\'identità e il concetto di "maschera" che ogni individuo indossa. Nell\'informatica moderna, l\'autenticazione digitale (firme digitali, certificati, sessioni PHP) serve proprio a garantire che dietro una "maschera" digitale ci sia l\'identità corretta. Un parallelo affascinante tra crisi dell\'io pirandelliana e sicurezza informatica.' },
+                { id: 8, emoji: '🌿', name: 'Natura e Virtualizzazione',
+                  sistemi: '- Cloud computing\n- Virtualizzazione delle reti\n- VLAN e segmentazione',
+                  inglese: '- ICT and the environment\n- Cloud computing\n- New frontiers of ICT',
+                  italiano: '- Giovanni Pascoli: Il fanciullino\n- Simbolismo naturale in Myricae\n- Il nido e la natura',
+                  info: '- Ciclo di vita del software\n- Sistemi informativi\n- Evoluzione delle architetture',
+                  teoria: 'Pascoli cercava nella natura un rifugio dal progresso, celebrando il "nido" e il simbolismo naturale. Oggi, il cloud computing e la virtualizzazione (Sistemi, Inglese) creano "nidi digitali" dove i dati sono protetti. Il ciclo di vita del software (Informatica) imita i cicli naturali, mostrando come la tecnologia possa integrarsi con una visione ecologica del mondo (ICT and the environment).' }
             ];
-            
-            let html = '';
-            subjects.forEach(s => {
-                const stat = APP.progress.subjectStats[s.key] || { correct: 0, total: 0 };
-                const pct = stat.total > 0 ? Math.round((stat.correct / stat.total) * 100) : 0;
-                const hasData = stat.total > 0;
-                html += `
-                <div class="stat-bar-container">
-                    <div class="stat-bar-label" style="color:${s.color};">${s.label}</div>
-                    <div class="stat-bar-track"><div class="stat-bar-fill" style="width:${hasData ? pct : 0}%;background:${s.color};"></div></div>
-                    <div class="stat-bar-pct" style="color:${hasData ? 'inherit' : 'var(--text-muted)'}">${hasData ? pct + '%' : 'N/D'}</div>
-                </div>`;
-            });
-            container.innerHTML = html;
-            renderSubjectChart();
-        }
 
-        function renderSubjectChart() {
-            const container = document.getElementById('subject-chart');
-            const subjects = [
-                { key: 'sistemi', label: 'Sistemi', color: 'var(--color-sistemi)' },
-                { key: 'inglese', label: 'Inglese', color: 'var(--color-inglese)' },
-                { key: 'italiano', label: 'Italiano', color: 'var(--color-italiano)' },
-                { key: 'info', label: 'Informatica', color: 'var(--color-info)' }
-            ];
-            const maxCount = APP.topics.length || 1;
-            let html = '';
-            subjects.forEach(s => {
-                const count = APP.topics.filter(t => t[s.key] && t[s.key].trim().length > 0).length;
-                const pct = Math.round((count / maxCount) * 100);
-                html += `<div class="chart-bar-row">
-                    <div class="chart-bar-label" style="color:${s.color};">${s.label}</div>
-                    <div class="chart-bar-track"><div class="chart-bar-fill" style="width:${pct}%;background:${s.color};">${count} Arg.</div></div>
-                    <div class="chart-bar-count">${pct}%</div>
-                </div>`;
-            });
-            container.innerHTML = html;
-        }
+            /* ═══════════════════════════════════════
+               APP STATE
+               ═══════════════════════════════════════ */
+            const APP = {
+                topics: [],
+                flashcardState: { currentIndex: 0, order: [], filter: 'all' },
+                theme: 'dark',
+                activeTopicId: null,
+                lastVisitedId: null,
+                searchQuery: '',
+                activeSubjects: new Set(),
+                searchDebounce: null,
+                quiz: { total: 0, score: 0, correctId: null, maxQuestions: 10, currentQ: 0, subject: 'all', currentSubject: null },
+                quizHistory: [],
+                simState: { phase: null, topicId: null, durationA: 30, durationBC: 2, practice: false, startTime: null, timerId: null, notes: '', format: 'A', questions: [], currentQuestionIndex: 0 },
+                simHistory: [],
+                progress: { subjectStats: {} },
+                activityLog: []
+            };
 
-        /* ═══════════════════════════════════════
-           EXPLORE / BROWSE — con badge materie
-           ═══════════════════════════════════════ */
-        function handleSearch() {
-            clearTimeout(APP.searchDebounce);
-            APP.searchDebounce = setTimeout(() => {
-                APP.searchQuery = document.getElementById('search-input').value.toLowerCase();
-                renderBrowseList();
-            }, 200);
-        }
-
-        function toggleFilter(btn) {
-            btn.classList.toggle('active');
-            const sub = btn.dataset.subject;
-            if (APP.activeSubjects.has(sub)) APP.activeSubjects.delete(sub);
-            else APP.activeSubjects.add(sub);
-            btn.setAttribute('aria-pressed', btn.classList.contains('active'));
-            renderBrowseList();
-        }
-
-        function renderBrowseList() {
-            const list = document.getElementById('topic-list');
-            list.innerHTML = '';
-            const sortBy = document.getElementById('sort-select') ? document.getElementById('sort-select').value : 'id';
-
-            let filtered = APP.topics.filter(t => {
-                const sq = APP.searchQuery;
-                const hasFilter = APP.activeSubjects.size > 0;
-                if (sq && !hasFilter) {
-                    return t.name.toLowerCase().includes(sq) || t.sistemi.toLowerCase().includes(sq) ||
-                        t.inglese.toLowerCase().includes(sq) || t.italiano.toLowerCase().includes(sq) ||
-                        t.info.toLowerCase().includes(sq) || t.teoria.toLowerCase().includes(sq);
-                }
-                if (sq && hasFilter) {
-                    for (let s of APP.activeSubjects) { if (t[s] && t[s].toLowerCase().includes(sq)) return true; }
-                    return t.name.toLowerCase().includes(sq);
-                }
-                return true;
-            });
-
-            if (sortBy === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name));
-            else if (sortBy === 'date') filtered.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-            else filtered.sort((a, b) => a.id - b.id);
-
-            const rc = document.getElementById('result-count');
-            if (rc) rc.textContent = `${filtered.length} risultat${filtered.length === 1 ? 'o' : 'i'}`;
-
-            if (!filtered.length) {
-                list.innerHTML = '<div style="padding:16px;text-align:center;color:var(--text-muted);font-size:0.88rem;">Nessun risultato trovato.</div>';
-                return;
+            /* ═══════════════════════════════════════
+               DATA PERSISTENCE
+               ═══════════════════════════════════════ */
+            function saveData() {
+                localStorage.setItem('maturitapp_topics', JSON.stringify(APP.topics));
+                localStorage.setItem('maturitapp_progress', JSON.stringify(APP.progress));
+                localStorage.setItem('maturitapp_sim_history', JSON.stringify(APP.simHistory));
+                localStorage.setItem('maturitapp_quiz_history', JSON.stringify(APP.quizHistory));
+                localStorage.setItem('maturitapp_activity', JSON.stringify(APP.activityLog.slice(-50)));
+                localStorage.setItem('maturitapp_lastVisited', String(APP.lastVisitedId || ''));
             }
 
-            const labels = { sistemi: 'Sistemi', inglese: 'Inglese', italiano: 'Italiano', info: 'Informatica' };
+            function saveSession() {
+                sessionStorage.setItem('maturitapp_fc', JSON.stringify(APP.flashcardState));
+            }
 
-            filtered.forEach(t => {
-                const li = document.createElement('li');
-                li.className = `topic-item ${t.id === APP.activeTopicId ? 'active' : ''}`;
-                
-                let badgesHtml = '';
-                ['sistemi', 'inglese', 'italiano', 'info'].forEach(s => {
-                    if (t[s] && t[s].trim().length > 0) {
-                        badgesHtml += `<span class="topic-badge ${s}">${labels[s]}</span>`;
+            function reindex() {
+                APP.topics.forEach((t, i) => t.id = i + 1);
+                saveData();
+            }
+
+            function loadData() {
+                const saved = localStorage.getItem('maturitapp_topics');
+                if (saved) { try { APP.topics = JSON.parse(saved); } catch (e) { APP.topics = []; } }
+                if (!APP.topics.length) APP.topics = JSON.parse(JSON.stringify(defaultTopics));
+                APP.topics.forEach(t => { if (!t.createdAt) t.createdAt = Date.now(); });
+                reindex();
+
+                APP.lastVisitedId = parseInt(localStorage.getItem('maturitapp_lastVisited')) || null;
+
+                const fc = sessionStorage.getItem('maturitapp_fc');
+                if (fc) { try { APP.flashcardState = JSON.parse(fc); } catch (e) { } }
+                if (!APP.flashcardState.order || APP.flashcardState.order.length !== APP.topics.length) {
+                    APP.flashcardState.order = APP.topics.map(t => t.id);
+                    APP.flashcardState.currentIndex = 0;
+                    saveSession();
+                }
+
+                const th = localStorage.getItem('maturitapp_theme');
+                if (th) { APP.theme = th; document.documentElement.setAttribute('data-theme', th); updateThemeIcon(); }
+
+                const pr = localStorage.getItem('maturitapp_progress');
+                if (pr) { try { APP.progress = JSON.parse(pr); } catch (e) { APP.progress = { subjectStats: {} }; } }
+                if (!APP.progress.subjectStats) {
+                    APP.progress.subjectStats = { sistemi: { correct: 0, total: 0 }, inglese: { correct: 0, total: 0 }, italiano: { correct: 0, total: 0 }, info: { correct: 0, total: 0 } };
+                }
+
+                const sh = localStorage.getItem('maturitapp_sim_history');
+                if (sh) { try { APP.simHistory = JSON.parse(sh); } catch (e) { APP.simHistory = []; } }
+
+                const qh = localStorage.getItem('maturitapp_quiz_history');
+                if (qh) { try { APP.quizHistory = JSON.parse(qh); } catch (e) { APP.quizHistory = []; } }
+
+                const al = localStorage.getItem('maturitapp_activity');
+                if (al) { try { APP.activityLog = JSON.parse(al); } catch (e) { APP.activityLog = []; } }
+            }
+
+            /* ═══════════════════════════════════════
+               UTILITY FUNCTIONS
+               ═══════════════════════════════════════ */
+            function escapeHtml(s) {
+                if (!s) return '';
+                return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            }
+
+            function highlightText(text, query) {
+                if (!query) return escapeHtml(text);
+                const escaped = escapeHtml(text);
+                const q = escapeHtml(query).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                return escaped.replace(new RegExp(`(${q})`, 'gi'), '<mark>$1</mark>');
+            }
+
+            function formatBullets(text) {
+                if (!text) return '';
+                const lines = text.split('\n');
+                let html = '', inUl = false;
+                lines.forEach(l => {
+                    const t = l.trim();
+                    if (t.startsWith('-') || t.startsWith('•')) {
+                        if (!inUl) { html += '<ul>'; inUl = true; }
+                        html += `<li>${t.substring(1).trim()}</li>`;
+                    } else if (t) {
+                        if (inUl) { html += '</ul>'; inUl = false; }
+                        html += `<p>${t}</p>`;
                     }
                 });
-
-                li.innerHTML = `
-                    <div class="topic-main">
-                        <div class="topic-item-id">${t.id}</div>
-                        <span style="margin-right:6px;">${t.emoji}</span>
-                        <span class="topic-name">${highlightText(t.name, APP.searchQuery)}</span>
-                    </div>
-                    ${badgesHtml ? `<div class="topic-badges">${badgesHtml}</div>` : ''}
-                `;
-                li.onclick = () => selectTopic(t.id);
-                li.setAttribute('role', 'option');
-                li.setAttribute('aria-selected', t.id === APP.activeTopicId);
-                li.tabIndex = 0;
-                li.onkeydown = e => { if (e.key === 'Enter') selectTopic(t.id); };
-                list.appendChild(li);
-            });
-        }
-
-        function selectTopic(id) {
-            APP.activeTopicId = id;
-            APP.lastVisitedId = id;
-            localStorage.setItem('maturitapp_lastVisited', String(id));
-            renderBrowseList();
-            const topic = APP.topics.find(t => t.id === id);
-            const container = document.getElementById('topic-content-area');
-            if (!topic) { container.innerHTML = '<p>Argomento non trovato.</p>'; return; }
-
-            const cardHTML = (title, content, cls) => `
-                <div class="subject-card ${cls} glass-panel">
-                    <h3>${title}</h3>
-                    ${formatBullets(highlightText(content, APP.searchQuery))}
-                </div>`;
-
-            const p = APP.progress[id] || {};
-            container.innerHTML = `
-                <div class="detail-header fade-in">
-                    <div class="detail-title">
-                        <div class="detail-emoji">${topic.emoji}</div>
-                        <div>
-                            <span class="detail-id-badge">ID: ${topic.id}</span>
-                            ${p.difficulty ? `<span style="font-size:0.72rem;margin-left:6px;padding:2px 8px;border-radius:10px;background:var(--card-bg);border:1px solid var(--card-border);">${p.difficulty === 'easy' ? '😊 Facile' : p.difficulty === 'medium' ? '😐 Media' : '😰 Difficile'}</span>` : ''}
-                            <h2>${highlightText(topic.name, APP.searchQuery)}</h2>
-                            ${p.reviewCount ? `<span style="font-size:0.76rem;color:var(--text-muted);">📖 Ripassato ${p.reviewCount}x${p.lastReviewDate ? ' · Ultimo: ' + timeAgo(p.lastReviewDate) : ''}</span>` : ''}
-                        </div>
-                    </div>
-                    <div style="display:flex;gap:8px;">
-                        <button class="secondary-btn" onclick="openTopicModal(${topic.id})" aria-label="Modifica argomento"><i class="ph ph-pencil-simple"></i>Modifica</button>
-                        <button class="icon-btn" onclick="deleteTopic(${topic.id})" style="color:var(--danger);" aria-label="Elimina argomento"><i class="ph ph-trash"></i></button>
-                    </div>
-                </div>
-                <div class="subjects-grid fade-in fade-in-delay-1">
-                    ${cardHTML('<i class="ph-fill ph-network"></i> Sistemi e Reti', topic.sistemi, 'sistemi')}
-                    ${cardHTML('<i class="ph-fill ph-translate"></i> Inglese', topic.inglese, 'inglese')}
-                    ${cardHTML('<i class="ph-fill ph-books"></i> Italiano', topic.italiano, 'italiano')}
-                    ${cardHTML('<i class="ph-fill ph-code"></i> Informatica', topic.info, 'info')}
-                </div>
-                <div class="theory-section fade-in fade-in-delay-2">
-                    <button class="theory-toggle-btn secondary-btn" onclick="toggleTheory(this)" aria-expanded="false">
-                        <span><i class="ph ph-book-open"></i> Filo Conduttore / Teoria</span><i class="ph ph-caret-down"></i>
-                    </button>
-                    <div class="theory-content collapsed glass-panel">${formatTheory(highlightText(topic.teoria, APP.searchQuery))}
-                        <div class="ai-section">
-                            <button id="ai-btn" class="primary-btn" onclick="explainAI(${topic.id})" style="font-size:0.86rem;"><i class="ph ph-sparkle"></i>Spiegami il collegamento (AI)</button>
-                            <div id="ai-explanation-container" style="display:none;"><div id="ai-explanation-text"></div></div>
-                        </div>
-                    </div>
-                </div>`;
-            if (window.innerWidth <= 900) document.getElementById('topic-detail-container').scrollIntoView({ behavior: 'smooth' });
-        }
-
-        function toggleTheory(btn) {
-            const content = btn.nextElementSibling;
-            const icon = btn.querySelector('.ph-caret-down,.ph-caret-up');
-            if (content.classList.contains('collapsed')) {
-                content.classList.remove('collapsed');
-                if (icon) icon.classList.replace('ph-caret-down', 'ph-caret-up');
-                btn.setAttribute('aria-expanded', 'true');
-            } else {
-                content.classList.add('collapsed');
-                if (icon) icon.classList.replace('ph-caret-up', 'ph-caret-down');
-                btn.setAttribute('aria-expanded', 'false');
+                if (inUl) html += '</ul>';
+                return html;
             }
-        }
 
-        async function explainAI(id) {
-            const btn = document.getElementById('ai-btn');
-            const container = document.getElementById('ai-explanation-container');
-            const textEl = document.getElementById('ai-explanation-text');
-            const cacheKey = `maturitapp_ai_${id}`;
-            const cached = sessionStorage.getItem(cacheKey);
-            if (cached) { container.style.display = 'block'; textEl.innerHTML = cached; return; }
+            function formatTheory(text) {
+                if (!text) return '';
+                return text.split('\n').filter(p => p.trim()).map(p => `<p style="margin-bottom:10px;">${p}</p>`).join('');
+            }
 
-            btn.disabled = true;
-            btn.innerHTML = '<i class="ph ph-spinner" style="animation:spin 1s linear infinite;"></i> Generazione in corso...';
-            container.style.display = 'none';
-            await new Promise(r => setTimeout(r, 2000));
+            function timeAgo(ts) {
+                if (!ts) return '';
+                const diff = Date.now() - ts;
+                const mins = Math.floor(diff / 60000);
+                if (mins < 1) return 'Adesso';
+                if (mins < 60) return `${mins} min fa`;
+                const hours = Math.floor(mins / 60);
+                if (hours < 24) return `${hours}h fa`;
+                const days = Math.floor(hours / 24);
+                if (days === 1) return 'Ieri';
+                if (days < 7) return `${days} giorni fa`;
+                return new Date(ts).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' });
+            }
 
-            const topic = APP.topics.find(t => t.id === id);
-            if (!topic) { btn.disabled = false; btn.innerHTML = '<i class="ph ph-sparkle"></i>Spiegami il collegamento (AI)'; return; }
+            function formatDuration(secs) {
+                const m = Math.floor(secs / 60);
+                const s = secs % 60;
+                return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            }
 
-            let response = `🎓 Approfondimento interdisciplinare: "${topic.name}"\n\n`;
-            response += `📡 Dal punto di vista dei Sistemi e delle Reti, questo tema si collega alle infrastrutture tecnologiche moderne e ai concetti di comunicazione digitale, sicurezza e architetture distribuite. ${topic.sistemi.replace(/^[•-]\s*/gm, '').split('\n')[0]} rappresenta il fondamento tecnico su cui si costruisce l'intera argomentazione.\n\n`;
-            response += `🇬🇧 In ambito anglofono, ${topic.inglese.replace(/^[•-]\s*/gm, '').split('\n')[0]} evidenzia come la dimensione internazionale della tecnologia abbia radici profonde nel pensiero scientifico occidentale. La lingua inglese diventa veicolo di innovazione e diffusione del sapere tecnico.\n\n`;
-            response += `📖 La letteratura italiana offre un contrappunto umanistico essenziale. ${topic.italiano.replace(/^[•-]\s*/gm, '').split('\n')[0]} dimostra come gli scrittori abbiano anticipato, metaforizzato e criticato le trasformazioni che la tecnologia avrebbe portato nella società e nell'interiorità umana.\n\n`;
-            response += `💻 L'Informatica chiude il cerchio con l'implementazione pratica: ${topic.info.replace(/^[•-]\s*/gm, '').split('\n')[0]}. La teoria diventa codice, il pensiero diventa software, in un dialogo continuo tra astrazione e concretezza che caratterizza la disciplina.\n\n`;
-            response += `✨ Questo intreccio dimostra che il sapere non è mai compartimentato: la tecnologia riflette le paure, le aspirazioni e la creatività dell'essere umano, mentre la letteratura ne interpreta le conseguenze più profonde.`;
+            function logActivity(type, message) {
+                APP.activityLog.push({ type, message, ts: Date.now() });
+                if (APP.activityLog.length > 50) APP.activityLog = APP.activityLog.slice(-50);
+                saveData();
+            }
 
-            if (!navigator.onLine) response = "Sei offline. Ecco una sintesi: ogni tema interdisciplinare connette la dimensione tecnica (Sistemi, Informatica) con quella umanistica (Italiano, Inglese), mostrando come l'innovazione tecnologica influenzi profondamente la società, la cultura e l'identità individuale e collettiva.";
+            /* ═══════════════════════════════════════
+               TOAST NOTIFICATIONS
+               ═══════════════════════════════════════ */
+            function showToast(msg, type = 'info') {
+                const c = document.getElementById('toast-container');
+                const t = document.createElement('div');
+                t.className = 'toast glass-panel fade-in';
+                const bgMap = { success: 'var(--success)', error: 'var(--danger)', info: 'var(--primary)', warning: 'var(--warning)' };
+                t.style.background = bgMap[type] || bgMap.info;
+                t.style.color = type === 'warning' ? '#000' : '#fff';
+                const iconMap = { success: 'check-circle', error: 'warning-circle', info: 'info', warning: 'warning-circle' };
+                t.innerHTML = `<i class="ph ph-${iconMap[type] || 'info'}"></i> ${msg}`;
+                c.appendChild(t);
+                setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateY(20px)'; setTimeout(() => t.remove(), 350); }, 2800);
+            }
 
-            btn.innerHTML = '<i class="ph ph-sparkle"></i>Spiegami il collegamento (AI)';
-            btn.disabled = false;
-            container.style.display = 'block';
-            textEl.innerHTML = '';
-            textEl.classList.add('typing-cursor');
-            let i = 0;
-            function type() {
-                if (i < response.length) {
-                    textEl.innerHTML += response.charAt(i) === '\n' ? '<br>' : escapeHtml(response.charAt(i));
-                    i++;
-                    setTimeout(type, 8);
+            /* ═══════════════════════════════════════
+               CONFIRM DIALOG
+               ═══════════════════════════════════════ */
+            function showConfirm(title, message, onConfirm) {
+                document.getElementById('confirm-title').textContent = title;
+                document.getElementById('confirm-message').textContent = message;
+                const btn = document.getElementById('confirm-action-btn');
+                const newBtn = btn.cloneNode(true);
+                btn.parentNode.replaceChild(newBtn, btn);
+                newBtn.id = 'confirm-action-btn';
+                newBtn.onclick = () => { onConfirm(); document.getElementById('confirm-dialog').close(); };
+                document.getElementById('confirm-dialog').showModal();
+            }
+
+            /* ═══════════════════════════════════════
+               NAVIGATION
+               ═══════════════════════════════════════ */
+            function navigate(view) {
+                document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+                const v = document.getElementById(`view-${view}`);
+                if (v) v.classList.add('active');
+                document.querySelectorAll('.nav-item[data-view]').forEach(b => { b.classList.remove('active'); b.removeAttribute('aria-current'); });
+                const nb = document.querySelector(`.nav-item[data-view="${view}"]`);
+                if (nb) { nb.classList.add('active'); nb.setAttribute('aria-current', 'page'); }
+                document.getElementById('app-sidebar').classList.remove('open');
+                document.getElementById('sidebar-overlay').classList.remove('open');
+
+                if (view === 'home') renderHome();
+                if (view === 'browse') renderBrowseList();
+                if (view === 'flashcards') renderFlashcardView();
+                if (view === 'quiz') showQuizSetup();
+                if (view === 'simulation') renderSimulationView();
+                if (view === 'stats') renderStatsView();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function toggleSidebar() {
+                const sb = document.getElementById('app-sidebar');
+                const ov = document.getElementById('sidebar-overlay');
+                sb.classList.toggle('open');
+                ov.classList.toggle('open');
+                document.querySelector('.hamburger-btn').setAttribute('aria-expanded', sb.classList.contains('open'));
+            }
+
+            /* ═══════════════════════════════════════
+               THEME
+               ═══════════════════════════════════════ */
+            function toggleTheme() {
+                APP.theme = APP.theme === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', APP.theme);
+                localStorage.setItem('maturitapp_theme', APP.theme);
+                updateThemeIcon();
+            }
+
+            function updateThemeIcon() {
+                const icon = document.getElementById('theme-icon');
+                const label = document.getElementById('theme-label');
+                if (APP.theme === 'dark') {
+                    icon.classList.remove('ph-sun'); icon.classList.add('ph-moon');
+                    if (label) label.textContent = 'Tema Scuro';
                 } else {
-                    textEl.classList.remove('typing-cursor');
-                    sessionStorage.setItem(cacheKey, textEl.innerHTML);
+                    icon.classList.remove('ph-moon'); icon.classList.add('ph-sun');
+                    if (label) label.textContent = 'Tema Chiaro';
                 }
             }
-            type();
-        }
 
-        /* ═══════════════════════════════════════
-           TOPIC CRUD
-           ═══════════════════════════════════════ */
-        function openTopicModal(id = null) {
-            const modal = document.getElementById('topic-modal');
-            document.getElementById('topic-form').reset();
-            if (id) {
-                const t = APP.topics.find(x => x.id === id);
-                if (!t) return;
-                document.getElementById('modal-title').textContent = 'Modifica Argomento';
-                document.getElementById('form-id').value = t.id;
-                document.getElementById('form-emoji').value = t.emoji;
-                document.getElementById('form-name').value = t.name;
-                document.getElementById('form-sistemi').value = t.sistemi;
-                document.getElementById('form-inglese').value = t.inglese;
-                document.getElementById('form-italiano').value = t.italiano;
-                document.getElementById('form-info').value = t.info;
-                document.getElementById('form-teoria').value = t.teoria;
-            } else {
-                document.getElementById('modal-title').textContent = 'Nuovo Argomento';
-                document.getElementById('form-id').value = '';
-            }
-            modal.showModal();
-        }
+            /* ═══════════════════════════════════════
+               HOME — RENDER DINAMICO
+               ═══════════════════════════════════════ */
+            function renderHome() {
+                document.getElementById('stat-topics').textContent = APP.topics.length;
+                const prog = APP.topics.length ? Math.round((APP.flashcardState.currentIndex / APP.topics.length) * 100) : 0;
+                document.getElementById('stat-progress').textContent = prog + '%';
+                const quizHistory = JSON.parse(localStorage.getItem('maturitapp_quiz_history') || '[]');
+                document.getElementById('stat-quiz').textContent = quizHistory.length;
+                document.getElementById('stat-sim').textContent = APP.simHistory.length;
 
-        function closeModal() { document.getElementById('topic-modal').close(); }
-
-        function saveTopic(e) {
-            e.preventDefault();
-            const idVal = document.getElementById('form-id').value;
-            const newT = {
-                id: idVal ? parseInt(idVal) : 0,
-                emoji: document.getElementById('form-emoji').value,
-                name: document.getElementById('form-name').value,
-                sistemi: document.getElementById('form-sistemi').value,
-                inglese: document.getElementById('form-inglese').value,
-                italiano: document.getElementById('form-italiano').value,
-                info: document.getElementById('form-info').value,
-                teoria: document.getElementById('form-teoria').value,
-                createdAt: Date.now()
-            };
-            if (newT.id) {
-                const idx = APP.topics.findIndex(t => t.id === newT.id);
-                if (idx !== -1) { newT.createdAt = APP.topics[idx].createdAt || Date.now(); APP.topics[idx] = newT; }
-                logActivity('topic', `Modificato: ${newT.name}`);
-            } else {
-                APP.topics.push(newT);
-                logActivity('topic', `Aggiunto: ${newT.name}`);
-            }
-            reindex();
-            APP.flashcardState.order = APP.topics.map(t => t.id);
-            saveSession();
-            closeModal();
-            showToast('Argomento salvato!', 'success');
-            if (document.getElementById('view-home').classList.contains('active')) renderHome();
-            if (document.getElementById('view-browse').classList.contains('active')) {
-                renderBrowseList();
-                if (newT.id) selectTopic(newT.id);
-            }
-        }
-
-        function deleteTopic(id) {
-            const t = APP.topics.find(x => x.id === id);
-            showConfirm('Elimina Argomento', `Eliminare definitivamente "${t ? t.name : 'questo argomento'}"?`, () => {
-                APP.topics = APP.topics.filter(t => t.id !== id);
-                delete APP.progress[id];
-                reindex();
-                APP.flashcardState.order = APP.topics.map(t => t.id);
-                APP.flashcardState.currentIndex = 0;
-                saveSession();
-                APP.activeTopicId = null;
-                document.getElementById('topic-content-area').innerHTML =
-                    '<div style="text-align:center;color:var(--text-muted);padding:60px 0;"><i class="ph ph-trash" style="font-size:2.6rem;margin-bottom:12px;display:block;color:var(--danger);"></i><h2 style="font-size:1.2rem;">Argomento eliminato</h2></div>';
-                renderBrowseList();
-                logActivity('topic', `Eliminato argomento`);
-                showToast('Argomento eliminato', 'error');
-            });
-        }
-
-        /* ═══════════════════════════════════════
-           FLASHCARDS
-           ═══════════════════════════════════════ */
-        function getFilteredFlashcards() {
-            const filter = APP.flashcardState.filter || 'all';
-            if (filter === 'all') return APP.flashcardState.order;
-            return APP.flashcardState.order.filter(id => {
-                const p = APP.progress[id];
-                return p && p.difficulty === filter;
-            });
-        }
-
-        function renderFlashcardView() {
-            if (!APP.topics.length) {
-                document.getElementById('current-flashcard').innerHTML = '<h3 style="padding:40px;">Nessun argomento. Aggiungine qualcuno!</h3>';
-                return;
-            }
-            const st = APP.flashcardState;
-            if (st.order.length !== APP.topics.length) {
-                st.order = APP.topics.map(t => t.id);
-                st.currentIndex = 0; saveSession();
-            }
-
-            const filtered = getFilteredFlashcards();
-            if (!filtered.length) {
-                document.getElementById('current-flashcard').innerHTML = `<h3 style="padding:40px;">Nessuna flashcard con questo filtro. Prova "Tutte".</h3>`;
-                document.getElementById('fc-counter').textContent = '0/0';
-                document.getElementById('fc-progress').style.width = '0%';
-                return;
-            }
-
-            if (st.currentIndex >= filtered.length) st.currentIndex = 0;
-            const tid = filtered[st.currentIndex];
-            const topic = APP.topics.find(t => t.id === tid);
-            if (!topic) { shuffleFlashcards(); return; }
-
-            document.getElementById('fc-counter').textContent = `${st.currentIndex + 1} / ${filtered.length}`;
-            document.getElementById('fc-progress').style.width = `${((st.currentIndex + 1) / filtered.length) * 100}%`;
-            document.getElementById('fc-emoji').textContent = topic.emoji;
-            document.getElementById('fc-name').textContent = topic.name;
-
-            const fcCard = (title, content, color) => `
-                <div style="background:rgba(255,255,255,0.04);padding:14px;border-radius:12px;border-left:3px solid var(--color-${color});">
-                    <h4 style="margin-bottom:6px;color:var(--color-${color});font-weight:700;font-size:0.88rem;">${title}</h4>
-                    <div style="font-size:0.84rem;">${formatBullets(content)}</div>
-                </div>`;
-            document.getElementById('fc-subjects-grid').innerHTML =
-                `${fcCard('Sistemi', topic.sistemi, 'sistemi')}${fcCard('Inglese', topic.inglese, 'inglese')}${fcCard('Italiano', topic.italiano, 'italiano')}${fcCard('Informatica', topic.info, 'info')}`;
-            document.getElementById('fc-teoria').innerHTML = formatTheory(topic.teoria);
-            document.getElementById('fc-reveal-area').classList.remove('revealed');
-            document.getElementById('fc-difficulty-bar').style.display = 'none';
-            const btn = document.getElementById('fc-reveal-btn');
-            btn.innerHTML = '<i class="ph ph-eye"></i>Rivela Risposta (Spazio)';
-            btn.style.display = 'flex';
-
-            document.querySelectorAll('.fc-filter-bar .diff-btn').forEach(b => {
-                b.classList.toggle('active', b.dataset.diff === (st.filter || 'all'));
-            });
-
-            const p = APP.progress[topic.id] || {};
-            document.querySelectorAll('#fc-difficulty-bar .diff-btn').forEach(b => {
-                const d = b.onclick.toString().match(/'(\w+)'/);
-                if (d) b.classList.toggle('active', p.difficulty === d[1]);
-            });
-        }
-
-        function toggleFlashcardReveal() {
-            const reveal = document.getElementById('fc-reveal-area');
-            if (reveal.classList.contains('revealed')) { nextFlashcard(); return; }
-            reveal.classList.add('revealed');
-            document.getElementById('fc-reveal-btn').innerHTML = 'Prossima Flashcard <i class="ph ph-arrow-right"></i>';
-            document.getElementById('fc-difficulty-bar').style.display = 'flex';
-        }
-
-        function nextFlashcard() {
-            const filtered = getFilteredFlashcards();
-            APP.flashcardState.currentIndex++;
-            if (APP.flashcardState.currentIndex >= filtered.length) {
-                APP.flashcardState.currentIndex = 0;
-                showToast('Mazzo completato! Ricomincio. 🎉', 'success');
-                logActivity('flashcard', 'Mazzo flashcard completato');
-            }
-            saveSession(); renderFlashcardView();
-        }
-
-        function prevFlashcard() {
-            const filtered = getFilteredFlashcards();
-            APP.flashcardState.currentIndex--;
-            if (APP.flashcardState.currentIndex < 0) APP.flashcardState.currentIndex = filtered.length - 1;
-            saveSession(); renderFlashcardView();
-        }
-
-        function shuffleFlashcards() {
-            const arr = [...APP.flashcardState.order];
-            for (let i = arr.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [arr[i], arr[j]] = [arr[j], arr[i]];
-            }
-            APP.flashcardState.order = arr;
-            APP.flashcardState.currentIndex = 0;
-            saveSession();
-            showToast('Mazzo rimescolato! 🔀', 'success');
-            renderFlashcardView();
-        }
-
-        function restartFlashcards() {
-            APP.flashcardState.currentIndex = 0;
-            APP.flashcardState.order = APP.topics.map(t => t.id);
-            saveSession();
-            showToast('Ricominciato dall\'inizio!', 'info');
-            renderFlashcardView();
-        }
-
-        function setFcFilter(filter) {
-            APP.flashcardState.filter = filter;
-            APP.flashcardState.currentIndex = 0;
-            saveSession(); renderFlashcardView();
-        }
-
-        function setDifficulty(diff) {
-            const filtered = getFilteredFlashcards();
-            const tid = filtered[APP.flashcardState.currentIndex];
-            if (!tid) return;
-            if (!APP.progress[tid]) APP.progress[tid] = { reviewCount: 0 };
-            APP.progress[tid].difficulty = diff;
-            saveData();
-            showToast(`Difficoltà impostata: ${diff === 'easy' ? '😊 Facile' : diff === 'medium' ? '😐 Media' : '😰 Difficile'}`, 'success');
-            document.querySelectorAll('#fc-difficulty-bar .diff-btn').forEach(b => {
-                const match = b.onclick.toString().match(/'(\w+)'/);
-                if (match) b.classList.toggle('active', match[1] === diff);
-            });
-        }
-
-        function markReviewed() {
-            const filtered = getFilteredFlashcards();
-            const tid = filtered[APP.flashcardState.currentIndex];
-            if (!tid) return;
-            if (!APP.progress[tid]) APP.progress[tid] = {};
-            APP.progress[tid].reviewCount = (APP.progress[tid].reviewCount || 0) + 1;
-            APP.progress[tid].lastReviewDate = Date.now();
-            saveData();
-            const topic = APP.topics.find(t => t.id === tid);
-            logActivity('review', `Ripassato: ${topic ? topic.name : 'Argomento'}`);
-            showToast('Segnato come ripassato! ✅', 'success');
-        }
-
-        /* ═══════════════════════════════════════
-           QUIZ
-           ═══════════════════════════════════════ */
-        function showQuizSetup() {
-            document.getElementById('quiz-setup-screen').style.display = '';
-            document.getElementById('quiz-active-screen').style.display = 'none';
-        }
-
-        function selectQuizNum(btn) {
-            document.querySelectorAll('#quiz-num-options .quiz-config-chip').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            APP.quiz.maxQuestions = parseInt(btn.dataset.val);
-        }
-
-        function selectQuizSubject(btn) {
-            document.querySelectorAll('#quiz-subject-options .quiz-config-chip').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            APP.quiz.subject = btn.dataset.val;
-        }
-
-        function startQuiz() {
-            if (APP.topics.length < 4) {
-                showToast('Servono almeno 4 argomenti per il Quiz.', 'error'); return;
-            }
-            APP.quiz = { ...APP.quiz, total: 0, score: 0, correctId: null, currentQ: 0, currentSubject: null };
-            document.getElementById('quiz-setup-screen').style.display = 'none';
-            document.getElementById('quiz-active-screen').style.display = '';
-            nextQuizQuestion();
-        }
-
-        function endQuiz() {
-            if (APP.quiz.total > 0) {
-                APP.quizHistory.push({ score: APP.quiz.score, total: APP.quiz.total, ts: Date.now(), subject: APP.quiz.subject });
-                logActivity('quiz', `Quiz completato: ${APP.quiz.score}/${APP.quiz.total}`);
-                saveData();
-            }
-            showQuizSetup();
-        }
-
-        function updateQuizScore() {
-            document.getElementById('quiz-score').textContent = `${APP.quiz.score} / ${APP.quiz.total}`;
-            document.getElementById('quiz-counter').textContent = `${APP.quiz.currentQ} / ${APP.quiz.maxQuestions}`;
-            document.getElementById('quiz-progress').style.width = `${(APP.quiz.currentQ / APP.quiz.maxQuestions) * 100}%`;
-        }
-
-        function nextQuizQuestion() {
-            const nb = document.getElementById('quiz-next-btn');
-            nb.disabled = true;
-            document.getElementById('quiz-feedback').classList.remove('show');
-            document.getElementById('quiz-feedback').className = 'quiz-feedback';
-
-            if (APP.quiz.currentQ >= APP.quiz.maxQuestions) {
-                endQuiz();
-                showToast(`Quiz completato! Punteggio: ${APP.quiz.score}/${APP.quiz.total}`, 'success');
-                return;
-            }
-
-            if (APP.topics.length < 4) {
-                document.getElementById('quiz-question-text').textContent = 'Servono almeno 4 argomenti per il Quiz.'; return;
-            }
-
-            APP.quiz.currentQ++;
-            const correct = APP.topics[Math.floor(Math.random() * APP.topics.length)];
-            APP.quiz.correctId = correct.id;
-
-            const subjects = APP.quiz.subject === 'all' ? ['sistemi', 'inglese', 'italiano', 'info'] : [APP.quiz.subject];
-            const sub = subjects[Math.floor(Math.random() * subjects.length)];
-            APP.quiz.currentSubject = sub;
-            const badge = document.getElementById('quiz-subject');
-            const subLabels = { sistemi: 'Sistemi e Reti', inglese: 'Inglese', italiano: 'Italiano', info: 'Informatica' };
-            badge.textContent = subLabels[sub] || sub;
-            badge.style.background = `var(--color-${sub})`;
-            badge.style.color = sub === 'inglese' ? '#000' : '#fff';
-
-            let qText = correct[sub] ? correct[sub].replace(/^[•-]\s*/gm, '').replace(/\n/g, '<br>') : "Nessuna informazione disponibile per questo argomento.";
-            document.getElementById('quiz-question-text').innerHTML = `"${qText}"`;
-
-            let opts = [correct];
-            const pool = APP.topics.filter(t => t.id !== correct.id).sort(() => Math.random() - 0.5);
-            opts = opts.concat(pool.slice(0, 3)).sort(() => Math.random() - 0.5);
-
-            const grid = document.getElementById('quiz-options');
-            grid.innerHTML = '';
-            opts.forEach(o => {
-                const b = document.createElement('button');
-                b.className = 'quiz-option glass-panel';
-                b.innerHTML = `<strong>${o.emoji}</strong> ${escapeHtml(o.name)}`;
-                b.onclick = () => handleQuizAnswer(b, o.id);
-                grid.appendChild(b);
-            });
-            updateQuizScore();
-        }
-
-        function handleQuizAnswer(btn, selectedId) {
-            const btns = document.querySelectorAll('#quiz-options button');
-            btns.forEach(b => b.disabled = true);
-            APP.quiz.total++;
-
-            const feedback = document.getElementById('quiz-feedback');
-            const correctTopic = APP.topics.find(t => t.id === APP.quiz.correctId);
-
-            const sub = APP.quiz.currentSubject;
-            if (sub && APP.progress.subjectStats[sub]) {
-                APP.progress.subjectStats[sub].total++;
-                if (selectedId === APP.quiz.correctId) {
-                    APP.progress.subjectStats[sub].correct++;
+                const badge = document.getElementById('sim-count-badge');
+                if (APP.simHistory.length > 0) {
+                    badge.style.display = 'inline';
+                    badge.textContent = APP.simHistory.length;
+                } else {
+                    badge.style.display = 'none';
                 }
-                saveData();
             }
 
-            if (selectedId === APP.quiz.correctId) {
-                btn.classList.add('correct');
-                APP.quiz.score++;
-                feedback.className = 'quiz-feedback correct-fb show';
-                feedback.innerHTML = `<i class="ph ph-check-circle"></i> <strong>Esatto!</strong> "${correctTopic.name}" è la risposta corretta. Ben fatto!`;
-            } else {
-                btn.classList.add('wrong');
-                feedback.className = 'quiz-feedback wrong-fb show';
-                feedback.innerHTML = `<i class="ph ph-x-circle"></i> <strong>Sbagliato.</strong> La risposta corretta era "${correctTopic.emoji} ${correctTopic.name}".`;
-                const correctBtn = Array.from(btns).find(b => b.textContent.includes(correctTopic.name));
-                if (correctBtn) correctBtn.classList.add('correct');
-            }
-            updateQuizScore();
-
-            if (APP.quiz.currentQ >= APP.quiz.maxQuestions) {
-                document.getElementById('quiz-next-btn').innerHTML = 'Risultati <i class="ph ph-flag-checkered"></i>';
-            }
-            document.getElementById('quiz-next-btn').disabled = false;
-        }
-
-        /* ═══════════════════════════════════════
-           EXAM SIMULATION
-           ═══════════════════════════════════════ */
-        function selectSimDuration(btn, type) {
-            document.querySelectorAll(`#sim-duration-${type}-options .quiz-config-chip`).forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            if (type === 'A') {
-                APP.simState.durationA = parseInt(btn.dataset.val);
-            } else {
-                APP.simState.durationBC = parseInt(btn.dataset.val);
-            }
-        }
-
-        function selectSimFormat(btn) {
-            document.querySelectorAll('#sim-format-options .quiz-config-chip').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            APP.simState.format = btn.dataset.val;
-            
-            const specificPanel = document.getElementById('sim-specific-subjects');
-            if (APP.simState.format === 'C') {
-                specificPanel.style.display = 'block';
-            } else {
-                specificPanel.style.display = 'none';
-            }
-
-            if (APP.simState.format === 'A') {
-                document.getElementById('sim-duration-A-options').style.display = 'block';
-                document.getElementById('sim-duration-BC-options').style.display = 'none';
-            } else {
-                document.getElementById('sim-duration-A-options').style.display = 'none';
-                document.getElementById('sim-duration-BC-options').style.display = 'block';
-            }
-        }
-
-        function renderSimulationView() {
-            document.getElementById('sim-setup-screen').style.display = '';
-            document.getElementById('sim-active-screen').style.display = 'none';
-            renderSimHistory();
-        }
-
-        function renderSimHistory() {
-            const container = document.getElementById('sim-history-container');
-            if (!APP.simHistory.length) {
-                container.innerHTML = '<div class="timeline-item"><div class="timeline-icon" style="background:var(--primary-soft);color:var(--primary);"><i class="ph ph-exam"></i></div><span style="color:var(--text-muted);">Nessuna simulazione ancora. Inizia la tua prima!</span></div>';
-                return;
-            }
-            container.innerHTML = APP.simHistory.slice().reverse().map((s, i) => {
-                const isFormatA = !s.format || s.format === 'A';
-                const topic = isFormatA ? APP.topics.find(t => t.id === s.topicId) : null;
-                const totalScore = s.scores ? Object.values(s.scores).reduce((a, b) => a + b, 0) : 0;
-                const maxScore = 20;
+            /* ═══════════════════════════════════════
+               STATISTICHE
+               ═══════════════════════════════════════ */
+            function renderStatsView() {
+                const container = document.getElementById('subject-scores-container');
+                const subjects = [
+                    { key: 'sistemi', label: 'Sistemi e Reti', color: 'var(--color-sistemi)' },
+                    { key: 'inglese', label: 'Inglese', color: 'var(--color-inglese)' },
+                    { key: 'italiano', label: 'Italiano', color: 'var(--color-italiano)' },
+                    { key: 'info', label: 'Informatica', color: 'var(--color-info)' }
+                ];
                 
-                const emoji = isFormatA ? (topic ? topic.emoji : '📝') : '⏱️';
-                const title = isFormatA ? (topic ? escapeHtml(topic.name) : 'Argomento rimosso') : 'Pratica a tempo';
-                const formatLabel = s.format === 'B' ? '(Tutte le materie)' : (s.format === 'C' ? '(Materie specifiche)' : '(Interdisciplinare)');
-
-                return `<div class="sim-history-item" onclick="showSimDetail(${APP.simHistory.length - 1 - i})" tabindex="0" role="button">
-                    <span class="sim-history-emoji">${emoji}</span>
-                    <div class="sim-history-info">
-                        <h4>${title}</h4>
-                        <p>${new Date(s.date).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</p>
-                        <p style="font-size:0.7rem;opacity:0.7;">${formatLabel}</p>
-                    </div>
-                    <div class="sim-history-score">${totalScore}/${maxScore}</div>
-                </div>`;
-            }).join('');
-        }
-
-        function showSimDetail(idx) {
-            const s = APP.simHistory[idx];
-            if (!s) return;
-            const isFormatA = !s.format || s.format === 'A';
-            const topic = isFormatA ? APP.topics.find(t => t.id === s.topicId) : null;
-            const emoji = isFormatA ? (topic ? topic.emoji : '📝') : '⏱️';
-            const title = isFormatA ? (topic ? escapeHtml(topic.name) : 'Argomento rimosso') : 'Pratica a tempo';
-            const totalScore = s.scores ? Object.values(s.scores).reduce((a, b) => a + b, 0) : 0;
-            
-            let questionsHtml = '';
-            if (!isFormatA && s.questions && s.questions.length > 0) {
-                const subLabels = { sistemi: 'Sistemi', inglese: 'Inglese', italiano: 'Italiano', info: 'Informatica' };
-                questionsHtml = `<div style="margin-top:16px;text-align:left;">
-                    <p style="font-size:0.82rem;font-weight:600;color:var(--text-muted);margin-bottom:6px;">Domande affrontate:</p>
-                    <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
-                        ${s.questions.map((q, i) => `<li style="font-size:0.8rem;padding:8px 12px;background:rgba(0,0,0,0.2);border:1px solid var(--card-border);border-radius:8px;">
-                            <div style="font-weight:700;color:var(--color-${q.subject});margin-bottom:4px;">Domanda ${i+1} (${subLabels[q.subject]}):</div>
-                            ${escapeHtml(q.text)}
-                        </li>`).join('')}
-                    </ul>
-                </div>`;
+                let html = '';
+                subjects.forEach(s => {
+                    const stat = APP.progress.subjectStats[s.key] || { correct: 0, total: 0 };
+                    const pct = stat.total > 0 ? Math.round((stat.correct / stat.total) * 100) : 0;
+                    const hasData = stat.total > 0;
+                    html += `
+                    <div class="stat-bar-container">
+                        <div class="stat-bar-label" style="color:${s.color};">${s.label}</div>
+                        <div class="stat-bar-track"><div class="stat-bar-fill" style="width:${hasData ? pct : 0}%;background:${s.color};"></div></div>
+                        <div class="stat-bar-pct" style="color:${hasData ? 'inherit' : 'var(--text-muted)'}">${hasData ? pct + '%' : 'N/D'}</div>
+                    </div>`;
+                });
+                container.innerHTML = html;
+                renderSubjectChart();
             }
 
-            const labels = { clarity: 'Chiarezza espositiva', depth: 'Profondità / Completezza', terms: 'Uso termini tecnici', coherence: 'Coerenza complessiva' };
-            const content = document.getElementById('sim-detail-content');
-            content.innerHTML = `
-                <div style="text-align:center;margin-bottom:18px;">
-                    <div style="font-size:3rem;">${emoji}</div>
-                    <h3 style="font-size:1.2rem;font-weight:700;margin-top:6px;">${title}</h3>
-                    <p style="font-size:0.82rem;color:var(--text-muted);">${new Date(s.date).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</p>
-                    <div style="font-size:2.8rem;font-weight:900;margin:12px 0;" class="gradient-text">${totalScore}/20</div>
-                    <p style="font-size:0.82rem;color:var(--text-muted);">${s.practice ? '(Pratica libera senza timer)' : 'Modalità a tempo'}</p>
-                </div>
-                ${s.scores ? `<div style="display:flex;flex-direction:column;gap:10px;">
-                    ${Object.entries(s.scores).map(([k, v]) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:8px;background:var(--card-bg);border:1px solid var(--card-border);">
-                        <span style="font-size:0.86rem;font-weight:500;">${labels[k] || k}</span>
-                        <span style="font-weight:700;color:var(--primary);">${v}/5</span>
-                    </div>`).join('')}
-                </div>` : ''}
-                ${questionsHtml}
-                ${s.notes ? `<div style="margin-top:16px;"><p style="font-size:0.82rem;font-weight:600;color:var(--text-muted);margin-bottom:6px;">Note:</p><p style="font-size:0.86rem;padding:10px;background:var(--card-bg);border-radius:8px;border:1px solid var(--card-border);">${escapeHtml(s.notes)}</p></div>` : ''}
-                ${getFeedbackText(totalScore) ? `<div style="margin-top:16px;padding:12px;border-radius:10px;background:var(--primary-soft);border:1px solid rgba(124,92,252,0.15);font-size:0.86rem;line-height:1.5;">${getFeedbackText(totalScore)}</div>` : ''}`;
-            document.getElementById('sim-detail-dialog').showModal();
-        }
+            function renderSubjectChart() {
+                const container = document.getElementById('subject-chart');
+                const subjects = [
+                    { key: 'sistemi', label: 'Sistemi', color: 'var(--color-sistemi)' },
+                    { key: 'inglese', label: 'Inglese', color: 'var(--color-inglese)' },
+                    { key: 'italiano', label: 'Italiano', color: 'var(--color-italiano)' },
+                    { key: 'info', label: 'Informatica', color: 'var(--color-info)' }
+                ];
+                const maxCount = APP.topics.length || 1;
+                let html = '';
+                subjects.forEach(s => {
+                    const count = APP.topics.filter(t => t[s.key] && t[s.key].trim().length > 0).length;
+                    const pct = Math.round((count / maxCount) * 100);
+                    html += `<div class="chart-bar-row">
+                        <div class="chart-bar-label" style="color:${s.color};">${s.label}</div>
+                        <div class="chart-bar-track"><div class="chart-bar-fill" style="width:${pct}%;background:${s.color};">${count} Arg.</div></div>
+                        <div class="chart-bar-count">${pct}%</div>
+                    </div>`;
+                });
+                container.innerHTML = html;
+            }
 
-        function getFeedbackText(score) {
-            if (score >= 18) return '🌟 <strong>Eccellente!</strong> Esposizione brillante con argomentazioni profonde e coerenti. Continua così!';
-            if (score >= 14) return '👍 <strong>Buono!</strong> Buona padronanza dei temi. Lavora sui dettagli e sulla terminologia tecnica.';
-            if (score >= 10) return '📚 <strong>Sufficiente.</strong> Le basi ci sono, ma servono più dettagli e un discorso più articolato.';
-            return '💪 <strong>Da migliorare.</strong> Ripassa gli argomenti e pratica l\'esposizione orale a voce alta.';
-        }
+            /* ═══════════════════════════════════════
+               EXPLORE / BROWSE — con badge materie
+               ═══════════════════════════════════════ */
+            function handleSearch() {
+                clearTimeout(APP.searchDebounce);
+                APP.searchDebounce = setTimeout(() => {
+                    APP.searchQuery = document.getElementById('search-input').value.toLowerCase();
+                    renderBrowseList();
+                }, 200);
+            }
 
-        function startSimulation() {
-            if (!APP.topics.length) { showToast('Aggiungi almeno un argomento prima di iniziare.', 'error'); return; }
+            function toggleFilter(btn) {
+                btn.classList.toggle('active');
+                const sub = btn.dataset.subject;
+                if (APP.activeSubjects.has(sub)) APP.activeSubjects.delete(sub);
+                else APP.activeSubjects.add(sub);
+                btn.setAttribute('aria-pressed', btn.classList.contains('active'));
+                renderBrowseList();
+            }
 
-            APP.simState.practice = document.getElementById('sim-practice-mode').checked;
-            APP.simState.notes = '';
-            APP.simState.questions = [];
-            APP.simState.currentQuestionIndex = 0;
+            function renderBrowseList() {
+                const list = document.getElementById('topic-list');
+                list.innerHTML = '';
+                const sortBy = document.getElementById('sort-select') ? document.getElementById('sort-select').value : 'id';
 
-            if (APP.simState.format === 'A') {
-                const topic = APP.topics[Math.floor(Math.random() * APP.topics.length)];
-                APP.simState.topicId = topic.id;
-                APP.simState.phase = 'extraction';
-            } else {
-                let allowedSubjects = ['sistemi', 'inglese', 'italiano', 'info'];
-                if (APP.simState.format === 'C') {
-                    const cbs = document.querySelectorAll('.sim-subj-cb:checked');
-                    allowedSubjects = Array.from(cbs).map(cb => cb.value);
-                    if (!allowedSubjects.length) { showToast('Seleziona almeno una materia per le domande.', 'error'); return; }
-                }
-
-                let allBullets = [];
-                APP.topics.forEach(t => {
-                    allowedSubjects.forEach(sub => {
-                        if (t[sub]) {
-                            const bullets = t[sub].split('\n').filter(b => b.trim().length > 0).map(b => b.replace(/^[•-]\s*/, '').trim());
-                            bullets.forEach(b => allBullets.push({ subject: sub, text: b, topicName: t.name }));
-                        }
-                    });
+                let filtered = APP.topics.filter(t => {
+                    const sq = APP.searchQuery;
+                    const hasFilter = APP.activeSubjects.size > 0;
+                    if (sq && !hasFilter) {
+                        return t.name.toLowerCase().includes(sq) || t.sistemi.toLowerCase().includes(sq) ||
+                            t.inglese.toLowerCase().includes(sq) || t.italiano.toLowerCase().includes(sq) ||
+                            t.info.toLowerCase().includes(sq) || t.teoria.toLowerCase().includes(sq);
+                    }
+                    if (sq && hasFilter) {
+                        for (let s of APP.activeSubjects) { if (t[s] && t[s].toLowerCase().includes(sq)) return true; }
+                        return t.name.toLowerCase().includes(sq);
+                    }
+                    return true;
                 });
 
-                if (allBullets.length < 3) {
-                    showToast('Non ci sono abbastanza contenuti (punti elenco) per estrarre domande casuali per le materie selezionate.', 'warning');
+                if (sortBy === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name));
+                else if (sortBy === 'date') filtered.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                else filtered.sort((a, b) => a.id - b.id);
+
+                const rc = document.getElementById('result-count');
+                if (rc) rc.textContent = `${filtered.length} risultat${filtered.length === 1 ? 'o' : 'i'}`;
+
+                if (!filtered.length) {
+                    list.innerHTML = '<div style="padding:16px;text-align:center;color:var(--text-muted);font-size:0.88rem;">Nessun risultato trovato.</div>';
                     return;
                 }
 
-                allBullets.sort(() => Math.random() - 0.5);
-                APP.simState.questions = allBullets.slice(0, 10);
-                APP.simState.phase = 'active-questions';
-            }
+                const labels = { sistemi: 'Sistemi', inglese: 'Inglese', italiano: 'Italiano', info: 'Informatica' };
 
-            document.getElementById('sim-setup-screen').style.display = 'none';
-            document.getElementById('sim-active-screen').style.display = '';
-            renderSimPhase();
-        }
-
-        function renderSimPhase() {
-            const content = document.getElementById('sim-active-content');
-            const isFormatA = APP.simState.format === 'A';
-            const topic = isFormatA ? APP.topics.find(t => t.id === APP.simState.topicId) : null;
-            
-            const subColors = { sistemi: 'var(--color-sistemi)', inglese: 'var(--color-inglese)', italiano: 'var(--color-italiano)', info: 'var(--color-info)' };
-            const subIcons = { sistemi: 'ph-network', inglese: 'ph-translate', italiano: 'ph-books', info: 'ph-code' };
-            const subLabels = { sistemi: 'Sistemi e Reti', inglese: 'Inglese', italiano: 'Italiano', info: 'Informatica' };
-
-            if (APP.simState.phase === 'extraction') {
-                content.innerHTML = `
-                    <div style="text-align:center;">
-                        <div class="sim-phase-badge" style="background:var(--primary-soft);color:var(--primary);">
-                            <i class="ph ph-hand-coins"></i> Estrazione Argomento
-                        </div>
-                        <div style="font-size:5rem;margin:20px 0;animation:floatEmoji 2s ease-in-out infinite;">${topic.emoji}</div>
-                        <h2 style="font-size:1.8rem;font-weight:800;margin-bottom:12px;">${escapeHtml(topic.name)}</h2>
-                        <p class="sim-prompt">Hai <strong>${APP.simState.durationA} minuti</strong> per preparare la tua presentazione. Devi collegare questo argomento a tutte e quattro le materie.</p>
-                        <button class="primary-btn" onclick="startPreparation()" style="padding:14px 32px;font-size:1.05rem;">
-                            <i class="ph ph-timer"></i>Inizia Preparazione
-                        </button>
-                        <button class="ghost-btn" onclick="cancelSimulation()" style="display:block;margin:12px auto 0;">
-                            <i class="ph ph-x"></i>Annulla
-                        </button>
-                    </div>`;
-            }
-            else if (APP.simState.phase === 'active-questions') {
-                const q = APP.simState.questions[APP.simState.currentQuestionIndex];
-                const totalQ = APP.simState.questions.length;
-                const isLast = APP.simState.currentQuestionIndex === totalQ - 1;
-                const timePerQ = APP.simState.practice ? null : APP.simState.durationBC * 60;
-
-                content.innerHTML = `
-                    <div style="text-align:center;">
-                        <div class="sim-phase-badge" style="background:rgba(52,211,153,0.12);color:var(--success);">
-                            <i class="ph ph-microphone-stage"></i> Domanda ${APP.simState.currentQuestionIndex + 1} di ${totalQ}
-                        </div>
-                        <div class="sim-timer" id="sim-timer">${APP.simState.practice ? '∞' : formatDuration(timePerQ)}</div>
-                    </div>
+                filtered.forEach(t => {
+                    const li = document.createElement('li');
+                    li.className = `topic-item ${t.id === APP.activeTopicId ? 'active' : ''}`;
                     
-                    <div style="margin:20px auto;max-width:600px;text-align:left;">
-                        <div style="padding:28px 24px;background:var(--card-bg);border:1px solid var(--card-border);border-left:5px solid ${subColors[q.subject]};border-radius:18px;">
-                            <div style="font-size:0.85rem;font-weight:700;text-transform:uppercase;color:${subColors[q.subject]};margin-bottom:14px;display:flex;align-items:center;gap:6px;"><i class="ph-fill ${subIcons[q.subject]}"></i> ${subLabels[q.subject]}</div>
-                            <div style="font-size:1.2rem;line-height:1.6;font-weight:600;">${escapeHtml(q.text)}</div>
-                            <div style="font-size:0.75rem;color:var(--text-muted);margin-top:16px;">Tratto da: ${escapeHtml(q.topicName)}</div>
+                    let badgesHtml = '';
+                    ['sistemi', 'inglese', 'italiano', 'info'].forEach(s => {
+                        if (t[s] && t[s].trim().length > 0) {
+                            badgesHtml += `<span class="topic-badge ${s}">${labels[s]}</span>`;
+                        }
+                    });
+
+                    li.innerHTML = `
+                        <div class="topic-main">
+                            <div class="topic-item-id">${t.id}</div>
+                            <span style="margin-right:6px;">${t.emoji}</span>
+                            <span class="topic-name">${highlightText(t.name, APP.searchQuery)}</span>
+                        </div>
+                        ${badgesHtml ? `<div class="topic-badges">${badgesHtml}</div>` : ''}
+                    `;
+                    li.onclick = () => selectTopic(t.id);
+                    li.setAttribute('role', 'option');
+                    li.setAttribute('aria-selected', t.id === APP.activeTopicId);
+                    li.tabIndex = 0;
+                    li.onkeydown = e => { if (e.key === 'Enter') selectTopic(t.id); };
+                    list.appendChild(li);
+                });
+            }
+
+            function selectTopic(id) {
+                APP.activeTopicId = id;
+                APP.lastVisitedId = id;
+                localStorage.setItem('maturitapp_lastVisited', String(id));
+                renderBrowseList();
+                const topic = APP.topics.find(t => t.id === id);
+                const container = document.getElementById('topic-content-area');
+                if (!topic) { container.innerHTML = '<p>Argomento non trovato.</p>'; return; }
+
+                const cardHTML = (title, content, cls) => `
+                    <div class="subject-card ${cls} glass-panel">
+                        <h3>${title}</h3>
+                        ${formatBullets(highlightText(content, APP.searchQuery))}
+                    </div>`;
+
+                const p = APP.progress[id] || {};
+                container.innerHTML = `
+                    <div class="detail-header fade-in">
+                        <div class="detail-title">
+                            <div class="detail-emoji">${topic.emoji}</div>
+                            <div>
+                                <span class="detail-id-badge">ID: ${topic.id}</span>
+                                ${p.difficulty ? `<span style="font-size:0.72rem;margin-left:6px;padding:2px 8px;border-radius:10px;background:var(--card-bg);border:1px solid var(--card-border);">${p.difficulty === 'easy' ? '😊 Facile' : p.difficulty === 'medium' ? '😐 Media' : '😰 Difficile'}</span>` : ''}
+                                <h2>${highlightText(topic.name, APP.searchQuery)}</h2>
+                                ${p.reviewCount ? `<span style="font-size:0.76rem;color:var(--text-muted);">📖 Ripassato ${p.reviewCount}x${p.lastReviewDate ? ' · Ultimo: ' + timeAgo(p.lastReviewDate) : ''}</span>` : ''}
+                            </div>
+                        </div>
+                        <div style="display:flex;gap:8px;">
+                            <button class="secondary-btn" onclick="openTopicModal(${topic.id})" aria-label="Modifica argomento"><i class="ph ph-pencil-simple"></i>Modifica</button>
+                            <button class="icon-btn" onclick="deleteTopic(${topic.id})" style="color:var(--danger);" aria-label="Elimina argomento"><i class="ph ph-trash"></i></button>
                         </div>
                     </div>
-
-                    <div style="display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap;">
-                        <button class="secondary-btn" onclick="nextQuestion()"><i class="ph ph-skip-forward"></i>${isLast ? 'Salta e Termina' : 'Salta Domanda'}</button>
-                        <button class="primary-btn" onclick="nextQuestion()" style="padding:14px 32px;font-size:1.05rem;">
-                            <i class="ph ph-check-circle"></i>${isLast ? 'Termina Pratica' : 'Fatto, Prossima'}
+                    <div class="subjects-grid fade-in fade-in-delay-1">
+                        ${cardHTML('<i class="ph-fill ph-network"></i> Sistemi e Reti', topic.sistemi, 'sistemi')}
+                        ${cardHTML('<i class="ph-fill ph-translate"></i> Inglese', topic.inglese, 'inglese')}
+                        ${cardHTML('<i class="ph-fill ph-books"></i> Italiano', topic.italiano, 'italiano')}
+                        ${cardHTML('<i class="ph-fill ph-code"></i> Informatica', topic.info, 'info')}
+                    </div>
+                    <div class="theory-section fade-in fade-in-delay-2">
+                        <button class="theory-toggle-btn secondary-btn" onclick="toggleTheory(this)" aria-expanded="false">
+                            <span><i class="ph ph-book-open"></i> Filo Conduttore / Teoria</span><i class="ph ph-caret-down"></i>
                         </button>
-                    </div>
-                    <div style="text-align:center;margin-top:16px;">
-                        <button class="ghost-btn" onclick="finishPresentation()" style="font-size:0.85rem;"><i class="ph ph-stop-circle"></i>Interrompi e Valuta ora</button>
-                    </div>
-                `;
+                        <div class="theory-content collapsed glass-panel">${formatTheory(highlightText(topic.teoria, APP.searchQuery))}
+                            <div class="ai-section">
+                                <button id="ai-btn" class="primary-btn" onclick="explainAI(${topic.id})" style="font-size:0.86rem;"><i class="ph ph-sparkle"></i>Spiegami il collegamento (AI)</button>
+                                <div id="ai-explanation-container" style="display:none;"><div id="ai-explanation-text"></div></div>
+                            </div>
+                        </div>
+                    </div>`;
+                if (window.innerWidth <= 900) document.getElementById('topic-detail-container').scrollIntoView({ behavior: 'smooth' });
+            }
 
-                if (!APP.simState.practice) {
-                    startTimer(timePerQ, () => {
-                        showToast('Tempo scaduto!', 'warning');
-                        nextQuestion();
-                    });
+            function toggleTheory(btn) {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector('.ph-caret-down,.ph-caret-up');
+                if (content.classList.contains('collapsed')) {
+                    content.classList.remove('collapsed');
+                    if (icon) icon.classList.replace('ph-caret-down', 'ph-caret-up');
+                    btn.setAttribute('aria-expanded', 'true');
+                } else {
+                    content.classList.add('collapsed');
+                    if (icon) icon.classList.replace('ph-caret-up', 'ph-caret-down');
+                    btn.setAttribute('aria-expanded', 'false');
                 }
             }
-            else if (APP.simState.phase === 'preparation') {
-                const totalSecs = APP.simState.practice ? null : APP.simState.durationA * 60;
+
+            async function explainAI(id) {
+                const btn = document.getElementById('ai-btn');
+                const container = document.getElementById('ai-explanation-container');
+                const textEl = document.getElementById('ai-explanation-text');
+                const cacheKey = `maturitapp_ai_${id}`;
+                const cached = sessionStorage.getItem(cacheKey);
+                if (cached) { container.style.display = 'block'; textEl.innerHTML = cached; return; }
+
+                btn.disabled = true;
+                btn.innerHTML = '<i class="ph ph-spinner" style="animation:spin 1s linear infinite;"></i> Generazione in corso...';
+                container.style.display = 'none';
+                await new Promise(r => setTimeout(r, 2000));
+
+                const topic = APP.topics.find(t => t.id === id);
+                if (!topic) { btn.disabled = false; btn.innerHTML = '<i class="ph ph-sparkle"></i>Spiegami il collegamento (AI)'; return; }
+
+                let response = `🎓 Approfondimento interdisciplinare: "${topic.name}"\n\n`;
+                response += `📡 Dal punto di vista dei Sistemi e delle Reti, questo tema si collega alle infrastrutture tecnologiche moderne e ai concetti di comunicazione digitale, sicurezza e architetture distribuite. ${topic.sistemi.replace(/^[•-]\s*/gm, '').split('\n')[0]} rappresenta il fondamento tecnico su cui si costruisce l'intera argomentazione.\n\n`;
+                response += `🇬🇧 In ambito anglofono, ${topic.inglese.replace(/^[•-]\s*/gm, '').split('\n')[0]} evidenzia come la dimensione internazionale della tecnologia abbia radici profonde nel pensiero scientifico occidentale. La lingua inglese diventa veicolo di innovazione e diffusione del sapere tecnico.\n\n`;
+                response += `📖 La letteratura italiana offre un contrappunto umanistico essenziale. ${topic.italiano.replace(/^[•-]\s*/gm, '').split('\n')[0]} dimostra come gli scrittori abbiano anticipato, metaforizzato e criticato le trasformazioni che la tecnologia avrebbe portato nella società e nell'interiorità umana.\n\n`;
+                response += `💻 L'Informatica chiude il cerchio con l'implementazione pratica: ${topic.info.replace(/^[•-]\s*/gm, '').split('\n')[0]}. La teoria diventa codice, il pensiero diventa software, in un dialogo continuo tra astrazione e concretezza che caratterizza la disciplina.\n\n`;
+                response += `✨ Questo intreccio dimostra che il sapere non è mai compartimentato: la tecnologia riflette le paure, le aspirazioni e la creatività dell'essere umano, mentre la letteratura ne interpreta le conseguenze più profonde.`;
+
+                if (!navigator.onLine) response = "Sei offline. Ecco una sintesi: ogni tema interdisciplinare connette la dimensione tecnica (Sistemi, Informatica) con quella umanistica (Italiano, Inglese), mostrando come l'innovazione tecnologica influenzi profondamente la società, la cultura e l'identità individuale e collettiva.";
+
+                btn.innerHTML = '<i class="ph ph-sparkle"></i>Spiegami il collegamento (AI)';
+                btn.disabled = false;
+                container.style.display = 'block';
+                textEl.innerHTML = '';
+                textEl.classList.add('typing-cursor');
+                let i = 0;
+                function type() {
+                    if (i < response.length) {
+                        textEl.innerHTML += response.charAt(i) === '\n' ? '<br>' : escapeHtml(response.charAt(i));
+                        i++;
+                        setTimeout(type, 8);
+                    } else {
+                        textEl.classList.remove('typing-cursor');
+                        sessionStorage.setItem(cacheKey, textEl.innerHTML);
+                    }
+                }
+                type();
+            }
+
+            /* ═══════════════════════════════════════
+               TOPIC CRUD
+               ═══════════════════════════════════════ */
+            function openTopicModal(id = null) {
+                const modal = document.getElementById('topic-modal');
+                document.getElementById('topic-form').reset();
+                if (id) {
+                    const t = APP.topics.find(x => x.id === id);
+                    if (!t) return;
+                    document.getElementById('modal-title').textContent = 'Modifica Argomento';
+                    document.getElementById('form-id').value = t.id;
+                    document.getElementById('form-emoji').value = t.emoji;
+                    document.getElementById('form-name').value = t.name;
+                    document.getElementById('form-sistemi').value = t.sistemi;
+                    document.getElementById('form-inglese').value = t.inglese;
+                    document.getElementById('form-italiano').value = t.italiano;
+                    document.getElementById('form-info').value = t.info;
+                    document.getElementById('form-teoria').value = t.teoria;
+                } else {
+                    document.getElementById('modal-title').textContent = 'Nuovo Argomento';
+                    document.getElementById('form-id').value = '';
+                }
+                modal.showModal();
+            }
+
+            function closeModal() { document.getElementById('topic-modal').close(); }
+
+            function saveTopic(e) {
+                e.preventDefault();
+                const idVal = document.getElementById('form-id').value;
+                const newT = {
+                    id: idVal ? parseInt(idVal) : 0,
+                    emoji: document.getElementById('form-emoji').value,
+                    name: document.getElementById('form-name').value,
+                    sistemi: document.getElementById('form-sistemi').value,
+                    inglese: document.getElementById('form-inglese').value,
+                    italiano: document.getElementById('form-italiano').value,
+                    info: document.getElementById('form-info').value,
+                    teoria: document.getElementById('form-teoria').value,
+                    createdAt: Date.now()
+                };
+                if (newT.id) {
+                    const idx = APP.topics.findIndex(t => t.id === newT.id);
+                    if (idx !== -1) { newT.createdAt = APP.topics[idx].createdAt || Date.now(); APP.topics[idx] = newT; }
+                    logActivity('topic', `Modificato: ${newT.name}`);
+                } else {
+                    APP.topics.push(newT);
+                    logActivity('topic', `Aggiunto: ${newT.name}`);
+                }
+                reindex();
+                APP.flashcardState.order = APP.topics.map(t => t.id);
+                saveSession();
+                closeModal();
+                showToast('Argomento salvato!', 'success');
+                if (document.getElementById('view-home').classList.contains('active')) renderHome();
+                if (document.getElementById('view-browse').classList.contains('active')) {
+                    renderBrowseList();
+                    if (newT.id) selectTopic(newT.id);
+                }
+            }
+
+            function deleteTopic(id) {
+                const t = APP.topics.find(x => x.id === id);
+                showConfirm('Elimina Argomento', `Eliminare definitivamente "${t ? t.name : 'questo argomento'}"?`, () => {
+                    APP.topics = APP.topics.filter(t => t.id !== id);
+                    delete APP.progress[id];
+                    reindex();
+                    APP.flashcardState.order = APP.topics.map(t => t.id);
+                    APP.flashcardState.currentIndex = 0;
+                    saveSession();
+                    APP.activeTopicId = null;
+                    document.getElementById('topic-content-area').innerHTML =
+                        '<div style="text-align:center;color:var(--text-muted);padding:60px 0;"><i class="ph ph-trash" style="font-size:2.6rem;margin-bottom:12px;display:block;color:var(--danger);"></i><h2 style="font-size:1.2rem;">Argomento eliminato</h2></div>';
+                    renderBrowseList();
+                    logActivity('topic', `Eliminato argomento`);
+                    showToast('Argomento eliminato', 'error');
+                });
+            }
+
+            /* ═══════════════════════════════════════
+               FLASHCARDS
+               ═══════════════════════════════════════ */
+            function getFilteredFlashcards() {
+                const filter = APP.flashcardState.filter || 'all';
+                if (filter === 'all') return APP.flashcardState.order;
+                return APP.flashcardState.order.filter(id => {
+                    const p = APP.progress[id];
+                    return p && p.difficulty === filter;
+                });
+            }
+
+            function renderFlashcardView() {
+                if (!APP.topics.length) {
+                    document.getElementById('current-flashcard').innerHTML = '<h3 style="padding:40px;">Nessun argomento. Aggiungine qualcuno!</h3>';
+                    return;
+                }
+                const st = APP.flashcardState;
+                if (st.order.length !== APP.topics.length) {
+                    st.order = APP.topics.map(t => t.id);
+                    st.currentIndex = 0; saveSession();
+                }
+
+                const filtered = getFilteredFlashcards();
+                if (!filtered.length) {
+                    document.getElementById('current-flashcard').innerHTML = `<h3 style="padding:40px;">Nessuna flashcard con questo filtro. Prova "Tutte".</h3>`;
+                    document.getElementById('fc-counter').textContent = '0/0';
+                    document.getElementById('fc-progress').style.width = '0%';
+                    return;
+                }
+
+                if (st.currentIndex >= filtered.length) st.currentIndex = 0;
+                const tid = filtered[st.currentIndex];
+                const topic = APP.topics.find(t => t.id === tid);
+                if (!topic) { shuffleFlashcards(); return; }
+
+                document.getElementById('fc-counter').textContent = `${st.currentIndex + 1} / ${filtered.length}`;
+                document.getElementById('fc-progress').style.width = `${((st.currentIndex + 1) / filtered.length) * 100}%`;
+                document.getElementById('fc-emoji').textContent = topic.emoji;
+                document.getElementById('fc-name').textContent = topic.name;
+
+                const fcCard = (title, content, color) => `
+                    <div style="background:rgba(255,255,255,0.04);padding:14px;border-radius:12px;border-left:3px solid var(--color-${color});">
+                        <h4 style="margin-bottom:6px;color:var(--color-${color});font-weight:700;font-size:0.88rem;">${title}</h4>
+                        <div style="font-size:0.84rem;">${formatBullets(content)}</div>
+                    </div>`;
+                document.getElementById('fc-subjects-grid').innerHTML =
+                    `${fcCard('Sistemi', topic.sistemi, 'sistemi')}${fcCard('Inglese', topic.inglese, 'inglese')}${fcCard('Italiano', topic.italiano, 'italiano')}${fcCard('Informatica', topic.info, 'info')}`;
+                document.getElementById('fc-teoria').innerHTML = formatTheory(topic.teoria);
+                document.getElementById('fc-reveal-area').classList.remove('revealed');
+                document.getElementById('fc-difficulty-bar').style.display = 'none';
+                const btn = document.getElementById('fc-reveal-btn');
+                btn.innerHTML = '<i class="ph ph-eye"></i>Rivela Risposta (Spazio)';
+                btn.style.display = 'flex';
+
+                document.querySelectorAll('.fc-filter-bar .diff-btn').forEach(b => {
+                    b.classList.toggle('active', b.dataset.diff === (st.filter || 'all'));
+                });
+
+                const p = APP.progress[topic.id] || {};
+                document.querySelectorAll('#fc-difficulty-bar .diff-btn').forEach(b => {
+                    const d = b.onclick.toString().match(/'(\w+)'/);
+                    if (d) b.classList.toggle('active', p.difficulty === d[1]);
+                });
+            }
+
+            function toggleFlashcardReveal() {
+                const reveal = document.getElementById('fc-reveal-area');
+                if (reveal.classList.contains('revealed')) { nextFlashcard(); return; }
+                reveal.classList.add('revealed');
+                document.getElementById('fc-reveal-btn').innerHTML = 'Prossima Flashcard <i class="ph ph-arrow-right"></i>';
+                document.getElementById('fc-difficulty-bar').style.display = 'flex';
+            }
+
+            function nextFlashcard() {
+                const filtered = getFilteredFlashcards();
+                APP.flashcardState.currentIndex++;
+                if (APP.flashcardState.currentIndex >= filtered.length) {
+                    APP.flashcardState.currentIndex = 0;
+                    showToast('Mazzo completato! Ricomincio. 🎉', 'success');
+                    logActivity('flashcard', 'Mazzo flashcard completato');
+                }
+                saveSession(); renderFlashcardView();
+            }
+
+            function prevFlashcard() {
+                const filtered = getFilteredFlashcards();
+                APP.flashcardState.currentIndex--;
+                if (APP.flashcardState.currentIndex < 0) APP.flashcardState.currentIndex = filtered.length - 1;
+                saveSession(); renderFlashcardView();
+            }
+
+            function shuffleFlashcards() {
+                const arr = [...APP.flashcardState.order];
+                for (let i = arr.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [arr[i], arr[j]] = [arr[j], arr[i]];
+                }
+                APP.flashcardState.order = arr;
+                APP.flashcardState.currentIndex = 0;
+                saveSession();
+                showToast('Mazzo rimescolato! 🔀', 'success');
+                renderFlashcardView();
+            }
+
+            function restartFlashcards() {
+                APP.flashcardState.currentIndex = 0;
+                APP.flashcardState.order = APP.topics.map(t => t.id);
+                saveSession();
+                showToast('Ricominciato dall\'inizio!', 'info');
+                renderFlashcardView();
+            }
+
+            function setFcFilter(filter) {
+                APP.flashcardState.filter = filter;
+                APP.flashcardState.currentIndex = 0;
+                saveSession(); renderFlashcardView();
+            }
+
+            function setDifficulty(diff) {
+                const filtered = getFilteredFlashcards();
+                const tid = filtered[APP.flashcardState.currentIndex];
+                if (!tid) return;
+                if (!APP.progress[tid]) APP.progress[tid] = { reviewCount: 0 };
+                APP.progress[tid].difficulty = diff;
+                saveData();
+                showToast(`Difficoltà impostata: ${diff === 'easy' ? '😊 Facile' : diff === 'medium' ? '😐 Media' : '😰 Difficile'}`, 'success');
+                document.querySelectorAll('#fc-difficulty-bar .diff-btn').forEach(b => {
+                    const match = b.onclick.toString().match(/'(\w+)'/);
+                    if (match) b.classList.toggle('active', match[1] === diff);
+                });
+            }
+
+            function markReviewed() {
+                const filtered = getFilteredFlashcards();
+                const tid = filtered[APP.flashcardState.currentIndex];
+                if (!tid) return;
+                if (!APP.progress[tid]) APP.progress[tid] = {};
+                APP.progress[tid].reviewCount = (APP.progress[tid].reviewCount || 0) + 1;
+                APP.progress[tid].lastReviewDate = Date.now();
+                saveData();
+                const topic = APP.topics.find(t => t.id === tid);
+                logActivity('review', `Ripassato: ${topic ? topic.name : 'Argomento'}`);
+                showToast('Segnato come ripassato! ✅', 'success');
+            }
+
+            /* ═══════════════════════════════════════
+               QUIZ
+               ═══════════════════════════════════════ */
+            function showQuizSetup() {
+                document.getElementById('quiz-setup-screen').style.display = '';
+                document.getElementById('quiz-active-screen').style.display = 'none';
+            }
+
+            function selectQuizNum(btn) {
+                document.querySelectorAll('#quiz-num-options .quiz-config-chip').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                APP.quiz.maxQuestions = parseInt(btn.dataset.val);
+            }
+
+            function selectQuizSubject(btn) {
+                document.querySelectorAll('#quiz-subject-options .quiz-config-chip').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                APP.quiz.subject = btn.dataset.val;
+            }
+
+            function startQuiz() {
+                if (APP.topics.length < 4) {
+                    showToast('Servono almeno 4 argomenti per il Quiz.', 'error'); return;
+                }
+                APP.quiz = { ...APP.quiz, total: 0, score: 0, correctId: null, currentQ: 0, currentSubject: null };
+                document.getElementById('quiz-setup-screen').style.display = 'none';
+                document.getElementById('quiz-active-screen').style.display = '';
+                nextQuizQuestion();
+            }
+
+            function startQuickQuiz() {
+                APP.quiz.maxQuestions = 5;
+                APP.quiz.subject = 'all';
+                navigate('quiz');
+                setTimeout(startQuiz, 100);
+            }
+
+            function endQuiz() {
+                if (APP.quiz.total > 0) {
+                    APP.quizHistory.push({ score: APP.quiz.score, total: APP.quiz.total, ts: Date.now(), subject: APP.quiz.subject });
+                    logActivity('quiz', `Quiz completato: ${APP.quiz.score}/${APP.quiz.total}`);
+                    saveData();
+                }
+                showQuizSetup();
+            }
+
+            function updateQuizScore() {
+                document.getElementById('quiz-score').textContent = `${APP.quiz.score} / ${APP.quiz.total}`;
+                document.getElementById('quiz-counter').textContent = `${APP.quiz.currentQ} / ${APP.quiz.maxQuestions}`;
+                document.getElementById('quiz-progress').style.width = `${(APP.quiz.currentQ / APP.quiz.maxQuestions) * 100}%`;
+            }
+
+            function nextQuizQuestion() {
+                const nb = document.getElementById('quiz-next-btn');
+                nb.disabled = true;
+                document.getElementById('quiz-feedback').classList.remove('show');
+                document.getElementById('quiz-feedback').className = 'quiz-feedback';
+
+                if (APP.quiz.currentQ >= APP.quiz.maxQuestions) {
+                    endQuiz();
+                    showToast(`Quiz completato! Punteggio: ${APP.quiz.score}/${APP.quiz.total}`, 'success');
+                    return;
+                }
+
+                if (APP.topics.length < 4) {
+                    document.getElementById('quiz-question-text').textContent = 'Servono almeno 4 argomenti per il Quiz.'; return;
+                }
+
+                APP.quiz.currentQ++;
+                const correct = APP.topics[Math.floor(Math.random() * APP.topics.length)];
+                APP.quiz.correctId = correct.id;
+
+                const subjects = APP.quiz.subject === 'all' ? ['sistemi', 'inglese', 'italiano', 'info'] : [APP.quiz.subject];
+                const sub = subjects[Math.floor(Math.random() * subjects.length)];
+                APP.quiz.currentSubject = sub;
+                const badge = document.getElementById('quiz-subject');
+                const subLabels = { sistemi: 'Sistemi e Reti', inglese: 'Inglese', italiano: 'Italiano', info: 'Informatica' };
+                badge.textContent = subLabels[sub] || sub;
+                badge.style.background = `var(--color-${sub})`;
+                badge.style.color = sub === 'inglese' ? '#000' : '#fff';
+
+                let qText = correct[sub] ? correct[sub].replace(/^[•-]\s*/gm, '').replace(/\n/g, '<br>') : "Nessuna informazione disponibile per questo argomento.";
+                document.getElementById('quiz-question-text').innerHTML = `"${qText}"`;
+
+                let opts = [correct];
+                const pool = APP.topics.filter(t => t.id !== correct.id).sort(() => Math.random() - 0.5);
+                opts = opts.concat(pool.slice(0, 3)).sort(() => Math.random() - 0.5);
+
+                const grid = document.getElementById('quiz-options');
+                grid.innerHTML = '';
+                opts.forEach(o => {
+                    const b = document.createElement('button');
+                    b.className = 'quiz-option glass-panel';
+                    b.innerHTML = `<strong>${o.emoji}</strong> ${escapeHtml(o.name)}`;
+                    b.onclick = () => handleQuizAnswer(b, o.id);
+                    grid.appendChild(b);
+                });
+                updateQuizScore();
+            }
+
+            function handleQuizAnswer(btn, selectedId) {
+                const btns = document.querySelectorAll('#quiz-options button');
+                btns.forEach(b => b.disabled = true);
+                APP.quiz.total++;
+
+                const feedback = document.getElementById('quiz-feedback');
+                const correctTopic = APP.topics.find(t => t.id === APP.quiz.correctId);
+
+                const sub = APP.quiz.currentSubject;
+                if (sub && APP.progress.subjectStats[sub]) {
+                    APP.progress.subjectStats[sub].total++;
+                    if (selectedId === APP.quiz.correctId) {
+                        APP.progress.subjectStats[sub].correct++;
+                    }
+                    saveData();
+                }
+
+                if (selectedId === APP.quiz.correctId) {
+                    btn.classList.add('correct');
+                    APP.quiz.score++;
+                    feedback.className = 'quiz-feedback correct-fb show';
+                    feedback.innerHTML = `<i class="ph ph-check-circle"></i> <strong>Esatto!</strong> "${correctTopic.name}" è la risposta corretta. Ben fatto!`;
+                } else {
+                    btn.classList.add('wrong');
+                    feedback.className = 'quiz-feedback wrong-fb show';
+                    feedback.innerHTML = `<i class="ph ph-x-circle"></i> <strong>Sbagliato.</strong> La risposta corretta era "${correctTopic.emoji} ${correctTopic.name}".`;
+                    const correctBtn = Array.from(btns).find(b => b.textContent.includes(correctTopic.name));
+                    if (correctBtn) correctBtn.classList.add('correct');
+                }
+                updateQuizScore();
+
+                if (APP.quiz.currentQ >= APP.quiz.maxQuestions) {
+                    document.getElementById('quiz-next-btn').innerHTML = 'Risultati <i class="ph ph-flag-checkered"></i>';
+                }
+                document.getElementById('quiz-next-btn').disabled = false;
+            }
+
+            /* ═══════════════════════════════════════
+               EXAM SIMULATION
+               ═══════════════════════════════════════ */
+            function selectSimDuration(btn, type) {
+                document.querySelectorAll(`#sim-duration-${type}-options .quiz-config-chip`).forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                if (type === 'A') {
+                    APP.simState.durationA = parseInt(btn.dataset.val);
+                } else {
+                    APP.simState.durationBC = parseInt(btn.dataset.val);
+                }
+            }
+
+            function selectSimFormat(btn) {
+                document.querySelectorAll('#sim-format-options .quiz-config-chip').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                APP.simState.format = btn.dataset.val;
                 
-                content.innerHTML = `
-                    <div style="text-align:center;">
-                        <div class="sim-phase-badge" style="background:rgba(251,191,36,0.12);color:var(--warning);">
-                            <i class="ph ph-pencil-line"></i> Fase di Preparazione
-                        </div>
-                        <div class="sim-timer" id="sim-timer">${APP.simState.practice ? '∞' : formatDuration(totalSecs)}</div>
-                    </div>
-                    
-                    <div class="sim-topic-display">
-                        <div class="sim-topic-emoji">${topic.emoji}</div>
-                        <div class="sim-topic-name">${escapeHtml(topic.name)}</div>
-                    </div>
-                    <div class="subjects-grid" style="margin-top:20px;">
-                        <div class="subject-card sistemi glass-panel"><h3><i class="ph-fill ph-network"></i> Sistemi</h3>${formatBullets(topic.sistemi)}</div>
-                        <div class="subject-card inglese glass-panel"><h3><i class="ph-fill ph-translate"></i> Inglese</h3>${formatBullets(topic.inglese)}</div>
-                        <div class="subject-card italiano glass-panel"><h3><i class="ph-fill ph-books"></i> Italiano</h3>${formatBullets(topic.italiano)}</div>
-                        <div class="subject-card info glass-panel"><h3><i class="ph-fill ph-code"></i> Informatica</h3>${formatBullets(topic.info)}</div>
-                    </div>
-                    <div class="glass-panel" style="padding:16px;border-radius:12px;margin-top:16px;">
-                        <h4 style="font-size:0.88rem;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:6px;"><i class="ph ph-book-open"></i>Teoria</h4>
-                        <div style="font-size:0.86rem;line-height:1.6;color:var(--text-secondary);">${formatTheory(topic.teoria)}</div>
-                    </div>
-                    
-                    <div class="sim-scratchpad" style="margin-top:16px;">
-                        <label><i class="ph ph-note-pencil"></i> Appunti (non verranno salvati permanentemente)</label>
-                        <textarea id="sim-notes" placeholder="Scrivi i tuoi appunti per l'esposizione orale..." oninput="APP.simState.notes = this.value">${escapeHtml(APP.simState.notes)}</textarea>
-                    </div>
-                    <div style="display:flex;gap:10px;margin-top:20px;justify-content:center;flex-wrap:wrap;">
-                        <button class="primary-btn" onclick="startPresentation()" style="padding:14px 28px;">
-                            <i class="ph ph-microphone-stage"></i>Passa alla Presentazione
-                        </button>
-                        <button class="ghost-btn" onclick="cancelSimulation()"><i class="ph ph-x"></i>Annulla</button>
-                    </div>`;
+                const specificPanel = document.getElementById('sim-specific-subjects');
+                if (APP.simState.format === 'C') {
+                    specificPanel.style.display = 'block';
+                } else {
+                    specificPanel.style.display = 'none';
+                }
 
-                if (!APP.simState.practice) {
-                    startTimer(totalSecs, () => {
-                        showToast('Tempo scaduto! Passa alla presentazione.', 'warning');
-                        startPresentation();
-                    });
+                if (APP.simState.format === 'A') {
+                    document.getElementById('sim-duration-A-options').style.display = 'block';
+                    document.getElementById('sim-duration-BC-options').style.display = 'none';
+                } else {
+                    document.getElementById('sim-duration-A-options').style.display = 'none';
+                    document.getElementById('sim-duration-BC-options').style.display = 'block';
                 }
             }
-            else if (APP.simState.phase === 'presentation') {
-                content.innerHTML = `
-                    <div style="text-align:center;">
-                        <div class="sim-phase-badge" style="background:rgba(52,211,153,0.12);color:var(--success);">
-                            <i class="ph ph-microphone-stage"></i> Fase di Presentazione
+
+            function renderSimulationView() {
+                document.getElementById('sim-setup-screen').style.display = '';
+                document.getElementById('sim-active-screen').style.display = 'none';
+                renderSimHistory();
+            }
+
+            function renderSimHistory() {
+                const container = document.getElementById('sim-history-container');
+                if (!APP.simHistory.length) {
+                    container.innerHTML = '<div class="timeline-item"><div class="timeline-icon" style="background:var(--primary-soft);color:var(--primary);"><i class="ph ph-exam"></i></div><span style="color:var(--text-muted);">Nessuna simulazione ancora. Inizia la tua prima!</span></div>';
+                    return;
+                }
+                container.innerHTML = APP.simHistory.slice().reverse().map((s, i) => {
+                    const isFormatA = !s.format || s.format === 'A';
+                    const topic = isFormatA ? APP.topics.find(t => t.id === s.topicId) : null;
+                    const totalScore = s.scores ? Object.values(s.scores).reduce((a, b) => a + b, 0) : 0;
+                    const maxScore = 20;
+                    
+                    const emoji = isFormatA ? (topic ? topic.emoji : '📝') : '⏱️';
+                    const title = isFormatA ? (topic ? escapeHtml(topic.name) : 'Argomento rimosso') : 'Pratica a tempo';
+                    const formatLabel = s.format === 'B' ? '(Tutte le materie)' : (s.format === 'C' ? '(Materie specifiche)' : '(Interdisciplinare)');
+
+                    return `<div class="sim-history-item" onclick="showSimDetail(${APP.simHistory.length - 1 - i})" tabindex="0" role="button">
+                        <span class="sim-history-emoji">${emoji}</span>
+                        <div class="sim-history-info">
+                            <h4>${title}</h4>
+                            <p>${new Date(s.date).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</p>
+                            <p style="font-size:0.7rem;opacity:0.7;">${formatLabel}</p>
                         </div>
-                        <div class="sim-timer" id="sim-timer">00:00</div>
+                        <div class="sim-history-score">${totalScore}/${maxScore}</div>
+                    </div>`;
+                }).join('');
+            }
+
+            function showSimDetail(idx) {
+                const s = APP.simHistory[idx];
+                if (!s) return;
+                const isFormatA = !s.format || s.format === 'A';
+                const topic = isFormatA ? APP.topics.find(t => t.id === s.topicId) : null;
+                const emoji = isFormatA ? (topic ? topic.emoji : '📝') : '⏱️';
+                const title = isFormatA ? (topic ? escapeHtml(topic.name) : 'Argomento rimosso') : 'Pratica a tempo';
+                const totalScore = s.scores ? Object.values(s.scores).reduce((a, b) => a + b, 0) : 0;
+                
+                let questionsHtml = '';
+                if (!isFormatA && s.questions && s.questions.length > 0) {
+                    const subLabels = { sistemi: 'Sistemi', inglese: 'Inglese', italiano: 'Italiano', info: 'Informatica' };
+                    questionsHtml = `<div style="margin-top:16px;text-align:left;">
+                        <p style="font-size:0.82rem;font-weight:600;color:var(--text-muted);margin-bottom:6px;">Domande affrontate:</p>
+                        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+                            ${s.questions.map((q, i) => `<li style="font-size:0.8rem;padding:8px 12px;background:rgba(0,0,0,0.2);border:1px solid var(--card-border);border-radius:8px;">
+                                <div style="font-weight:700;color:var(--color-${q.subject});margin-bottom:4px;">Domanda ${i+1} (${subLabels[q.subject]}):</div>
+                                ${escapeHtml(q.text)}
+                            </li>`).join('')}
+                        </ul>
+                    </div>`;
+                }
+
+                const labels = { clarity: 'Chiarezza espositiva', depth: 'Profondità / Completezza', terms: 'Uso termini tecnici', coherence: 'Coerenza complessiva' };
+                const content = document.getElementById('sim-detail-content');
+                content.innerHTML = `
+                    <div style="text-align:center;margin-bottom:18px;">
+                        <div style="font-size:3rem;">${emoji}</div>
+                        <h3 style="font-size:1.2rem;font-weight:700;margin-top:6px;">${title}</h3>
+                        <p style="font-size:0.82rem;color:var(--text-muted);">${new Date(s.date).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</p>
+                        <div style="font-size:2.8rem;font-weight:900;margin:12px 0;" class="gradient-text">${totalScore}/20</div>
+                        <p style="font-size:0.82rem;color:var(--text-muted);">${s.practice ? '(Pratica libera senza timer)' : 'Modalità a tempo'}</p>
+                    </div>
+                    ${s.scores ? `<div style="display:flex;flex-direction:column;gap:10px;">
+                        ${Object.entries(s.scores).map(([k, v]) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:8px;background:var(--card-bg);border:1px solid var(--card-border);">
+                            <span style="font-size:0.86rem;font-weight:500;">${labels[k] || k}</span>
+                            <span style="font-weight:700;color:var(--primary);">${v}/5</span>
+                        </div>`).join('')}
+                    </div>` : ''}
+                    ${questionsHtml}
+                    ${s.notes ? `<div style="margin-top:16px;"><p style="font-size:0.82rem;font-weight:600;color:var(--text-muted);margin-bottom:6px;">Note:</p><p style="font-size:0.86rem;padding:10px;background:var(--card-bg);border-radius:8px;border:1px solid var(--card-border);">${escapeHtml(s.notes)}</p></div>` : ''}
+                    ${getFeedbackText(totalScore) ? `<div style="margin-top:16px;padding:12px;border-radius:10px;background:var(--primary-soft);border:1px solid rgba(124,92,252,0.15);font-size:0.86rem;line-height:1.5;">${getFeedbackText(totalScore)}</div>` : ''}`;
+                document.getElementById('sim-detail-dialog').showModal();
+            }
+
+            function getFeedbackText(score) {
+                if (score >= 18) return '🌟 <strong>Eccellente!</strong> Esposizione brillante con argomentazioni profonde e coerenti. Continua così!';
+                if (score >= 14) return '👍 <strong>Buono!</strong> Buona padronanza dei temi. Lavora sui dettagli e sulla terminologia tecnica.';
+                if (score >= 10) return '📚 <strong>Sufficiente.</strong> Le basi ci sono, ma servono più dettagli e un discorso più articolato.';
+                return '💪 <strong>Da migliorare.</strong> Ripassa gli argomenti e pratica l\'esposizione orale a voce alta.';
+            }
+
+            function startSimulation() {
+                if (!APP.topics.length) { showToast('Aggiungi almeno un argomento prima di iniziare.', 'error'); return; }
+
+                APP.simState.practice = document.getElementById('sim-practice-mode').checked;
+                APP.simState.notes = '';
+                APP.simState.questions = [];
+                APP.simState.currentQuestionIndex = 0;
+
+                if (APP.simState.format === 'A') {
+                    const topic = APP.topics[Math.floor(Math.random() * APP.topics.length)];
+                    APP.simState.topicId = topic.id;
+                    APP.simState.phase = 'extraction';
+                } else {
+                    let allowedSubjects = ['sistemi', 'inglese', 'italiano', 'info'];
+                    if (APP.simState.format === 'C') {
+                        const cbs = document.querySelectorAll('.sim-subj-cb:checked');
+                        allowedSubjects = Array.from(cbs).map(cb => cb.value);
+                        if (!allowedSubjects.length) { showToast('Seleziona almeno una materia per le domande.', 'error'); return; }
+                    }
+
+                    let allBullets = [];
+                    APP.topics.forEach(t => {
+                        allowedSubjects.forEach(sub => {
+                            if (t[sub]) {
+                                const bullets = t[sub].split('\n').filter(b => b.trim().length > 0).map(b => b.replace(/^[•-]\s*/, '').trim());
+                                bullets.forEach(b => allBullets.push({ subject: sub, text: b, topicName: t.name }));
+                            }
+                        });
+                    });
+
+                    if (allBullets.length < 3) {
+                        showToast('Non ci sono abbastanza contenuti (punti elenco) per estrarre domande casuali per le materie selezionate.', 'warning');
+                        return;
+                    }
+
+                    allBullets.sort(() => Math.random() - 0.5);
+                    APP.simState.questions = allBullets.slice(0, 10);
+                    APP.simState.phase = 'active-questions';
+                }
+
+                document.getElementById('sim-setup-screen').style.display = 'none';
+                document.getElementById('sim-active-screen').style.display = '';
+                renderSimPhase();
+            }
+
+            function renderSimPhase() {
+                const content = document.getElementById('sim-active-content');
+                const isFormatA = APP.simState.format === 'A';
+                const topic = isFormatA ? APP.topics.find(t => t.id === APP.simState.topicId) : null;
+                
+                const subColors = { sistemi: 'var(--color-sistemi)', inglese: 'var(--color-inglese)', italiano: 'var(--color-italiano)', info: 'var(--color-info)' };
+                const subIcons = { sistemi: 'ph-network', inglese: 'ph-translate', italiano: 'ph-books', info: 'ph-code' };
+                const subLabels = { sistemi: 'Sistemi e Reti', inglese: 'Inglese', italiano: 'Italiano', info: 'Informatica' };
+
+                if (APP.simState.phase === 'extraction') {
+                    content.innerHTML = `
+                        <div style="text-align:center;">
+                            <div class="sim-phase-badge" style="background:var(--primary-soft);color:var(--primary);">
+                                <i class="ph ph-hand-coins"></i> Estrazione Argomento
+                            </div>
+                            <div style="font-size:5rem;margin:20px 0;animation:floatEmoji 2s ease-in-out infinite;">${topic.emoji}</div>
+                            <h2 style="font-size:1.8rem;font-weight:800;margin-bottom:12px;">${escapeHtml(topic.name)}</h2>
+                            <p class="sim-prompt">Hai <strong>${APP.simState.durationA} minuti</strong> per preparare la tua presentazione. Devi collegare questo argomento a tutte e quattro le materie.</p>
+                            <button class="primary-btn" onclick="startPreparation()" style="padding:14px 32px;font-size:1.05rem;">
+                                <i class="ph ph-timer"></i>Inizia Preparazione
+                            </button>
+                            <button class="ghost-btn" onclick="cancelSimulation()" style="display:block;margin:12px auto 0;">
+                                <i class="ph ph-x"></i>Annulla
+                            </button>
+                        </div>`;
+                }
+                else if (APP.simState.phase === 'active-questions') {
+                    const q = APP.simState.questions[APP.simState.currentQuestionIndex];
+                    const totalQ = APP.simState.questions.length;
+                    const isLast = APP.simState.currentQuestionIndex === totalQ - 1;
+                    const timePerQ = APP.simState.practice ? null : APP.simState.durationBC * 60;
+
+                    content.innerHTML = `
+                        <div style="text-align:center;">
+                            <div class="sim-phase-badge" style="background:rgba(52,211,153,0.12);color:var(--success);">
+                                <i class="ph ph-microphone-stage"></i> Domanda ${APP.simState.currentQuestionIndex + 1} di ${totalQ}
+                            </div>
+                            <div class="sim-timer" id="sim-timer">${APP.simState.practice ? '∞' : formatDuration(timePerQ)}</div>
+                        </div>
+                        
+                        <div style="margin:20px auto;max-width:600px;text-align:left;">
+                            <div style="padding:28px 24px;background:var(--card-bg);border:1px solid var(--card-border);border-left:5px solid ${subColors[q.subject]};border-radius:18px;">
+                                <div style="font-size:0.85rem;font-weight:700;text-transform:uppercase;color:${subColors[q.subject]};margin-bottom:14px;display:flex;align-items:center;gap:6px;"><i class="ph-fill ${subIcons[q.subject]}"></i> ${subLabels[q.subject]}</div>
+                                <div style="font-size:1.2rem;line-height:1.6;font-weight:600;">${escapeHtml(q.text)}</div>
+                                <div style="font-size:0.75rem;color:var(--text-muted);margin-top:16px;">Tratto da: ${escapeHtml(q.topicName)}</div>
+                            </div>
+                        </div>
+
+                        <div style="display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap;">
+                            <button class="secondary-btn" onclick="nextQuestion()"><i class="ph ph-skip-forward"></i>${isLast ? 'Salta e Termina' : 'Salta Domanda'}</button>
+                            <button class="primary-btn" onclick="nextQuestion()" style="padding:14px 32px;font-size:1.05rem;">
+                                <i class="ph ph-check-circle"></i>${isLast ? 'Termina Pratica' : 'Fatto, Prossima'}
+                            </button>
+                        </div>
+                        <div style="text-align:center;margin-top:16px;">
+                            <button class="ghost-btn" onclick="finishPresentation()" style="font-size:0.85rem;"><i class="ph ph-stop-circle"></i>Interrompi e Valuta ora</button>
+                        </div>
+                    `;
+
+                    if (!APP.simState.practice) {
+                        startTimer(timePerQ, () => {
+                            showToast('Tempo scaduto!', 'warning');
+                            nextQuestion();
+                        });
+                    }
+                }
+                else if (APP.simState.phase === 'preparation') {
+                    const totalSecs = APP.simState.practice ? null : APP.simState.durationA * 60;
+                    
+                    content.innerHTML = `
+                        <div style="text-align:center;">
+                            <div class="sim-phase-badge" style="background:rgba(251,191,36,0.12);color:var(--warning);">
+                                <i class="ph ph-pencil-line"></i> Fase di Preparazione
+                            </div>
+                            <div class="sim-timer" id="sim-timer">${APP.simState.practice ? '∞' : formatDuration(totalSecs)}</div>
+                        </div>
                         
                         <div class="sim-topic-display">
                             <div class="sim-topic-emoji">${topic.emoji}</div>
                             <div class="sim-topic-name">${escapeHtml(topic.name)}</div>
                         </div>
-                        <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:20px;">Esponi le connessioni interdisciplinari. Clicca "Ho finito" quando hai terminato.</p>
+                        <div class="subjects-grid" style="margin-top:20px;">
+                            <div class="subject-card sistemi glass-panel"><h3><i class="ph-fill ph-network"></i> Sistemi</h3>${formatBullets(topic.sistemi)}</div>
+                            <div class="subject-card inglese glass-panel"><h3><i class="ph-fill ph-translate"></i> Inglese</h3>${formatBullets(topic.inglese)}</div>
+                            <div class="subject-card italiano glass-panel"><h3><i class="ph-fill ph-books"></i> Italiano</h3>${formatBullets(topic.italiano)}</div>
+                            <div class="subject-card info glass-panel"><h3><i class="ph-fill ph-code"></i> Informatica</h3>${formatBullets(topic.info)}</div>
+                        </div>
+                        <div class="glass-panel" style="padding:16px;border-radius:12px;margin-top:16px;">
+                            <h4 style="font-size:0.88rem;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:6px;"><i class="ph ph-book-open"></i>Teoria</h4>
+                            <div style="font-size:0.86rem;line-height:1.6;color:var(--text-secondary);">${formatTheory(topic.teoria)}</div>
+                        </div>
                         
-                        <div class="glass-panel" style="padding:16px;border-radius:12px;margin-bottom:20px;text-align:left;">
-                            <h4 style="font-size:0.85rem;font-weight:700;margin-bottom:8px;color:var(--text-muted);">💡 Punti di connessione suggeriti:</h4>
-                            <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;">
-                                <li style="font-size:0.84rem;padding-left:16px;position:relative;color:var(--text-secondary);"><span style="position:absolute;left:0;color:var(--color-sistemi);">→</span>Collega gli aspetti tecnici di Sistemi con gli altri argomenti</li>
-                                <li style="font-size:0.84rem;padding-left:16px;position:relative;color:var(--text-secondary);"><span style="position:absolute;left:0;color:var(--color-inglese);">→</span>Cita autori e concetti inglesi rilevanti</li>
-                                <li style="font-size:0.84rem;padding-left:16px;position:relative;color:var(--text-secondary);"><span style="position:absolute;left:0;color:var(--color-italiano);">→</span>Integra riferimenti letterari italiani</li>
-                                <li style="font-size:0.84rem;padding-left:16px;position:relative;color:var(--text-secondary);"><span style="position:absolute;left:0;color:var(--color-info);">→</span>Mostra le applicazioni informatiche pratiche</li>
-                            </ul>
+                        <div class="sim-scratchpad" style="margin-top:16px;">
+                            <label><i class="ph ph-note-pencil"></i> Appunti (non verranno salvati permanentemente)</label>
+                            <textarea id="sim-notes" placeholder="Scrivi i tuoi appunti per l'esposizione orale..." oninput="APP.simState.notes = this.value">${escapeHtml(APP.simState.notes)}</textarea>
                         </div>
-                        <button class="primary-btn" onclick="finishPresentation()" style="padding:14px 32px;font-size:1.05rem;margin-top:10px;">
-                            <i class="ph ph-check-circle"></i>Ho Finito
-                        </button>
-                    </div>`;
-                startCountUp();
-            }
-            else if (APP.simState.phase === 'evaluation') {
-                const title = isFormatA ? escapeHtml(topic.name) : 'Pratica a tempo';
-                const emoji = isFormatA ? topic.emoji : '⏱️';
-                content.innerHTML = `
-                    <div style="text-align:center;margin-bottom:24px;">
-                        <div class="sim-phase-badge" style="background:var(--primary-soft);color:var(--primary);">
-                            <i class="ph ph-clipboard-text"></i> Auto-Valutazione
-                        </div>
-                        <div style="font-size:4rem;margin:12px 0;">${emoji}</div>
-                        <h2 style="font-size:1.5rem;font-weight:700;">${title}</h2>
-                        <p style="font-size:0.85rem;color:var(--text-muted);margin-top:6px;">Valuta la tua prestazione complessiva su ciascun criterio (1-5)</p>
-                    </div>
-                    <div class="eval-form" style="max-width:400px;margin:0 auto;">
-                        <div class="eval-criterion">
-                            <label>📢 Chiarezza espositiva</label>
-                            <div class="eval-stars" data-criterion="clarity">${renderStars('clarity')}</div>
-                        </div>
-                        <div class="eval-criterion">
-                            <label>🔗 Completezza / Profondità</label>
-                            <div class="eval-stars" data-criterion="depth">${renderStars('depth')}</div>
-                        </div>
-                        <div class="eval-criterion">
-                            <label>📖 Uso di termini tecnici</label>
-                            <div class="eval-stars" data-criterion="terms">${renderStars('terms')}</div>
-                        </div>
-                        <div class="eval-criterion">
-                            <label>🧩 Coerenza complessiva</label>
-                            <div class="eval-stars" data-criterion="coherence">${renderStars('coherence')}</div>
-                        </div>
-                    </div>
-                    <div style="text-align:center;margin-top:32px;">
-                        <button class="primary-btn" onclick="submitEvaluation()" style="padding:14px 32px;font-size:1.05rem;">
-                            <i class="ph ph-paper-plane-tilt"></i>Invia Valutazione
-                        </button>
-                    </div>`;
-            }
-        }
+                        <div style="display:flex;gap:10px;margin-top:20px;justify-content:center;flex-wrap:wrap;">
+                            <button class="primary-btn" onclick="startPresentation()" style="padding:14px 28px;">
+                                <i class="ph ph-microphone-stage"></i>Passa alla Presentazione
+                            </button>
+                            <button class="ghost-btn" onclick="cancelSimulation()"><i class="ph ph-x"></i>Annulla</button>
+                        </div>`;
 
-        function nextQuestion() {
-            APP.simState.currentQuestionIndex++;
-            if (APP.simState.currentQuestionIndex >= APP.simState.questions.length) {
-                finishPresentation();
-            } else {
+                    if (!APP.simState.practice) {
+                        startTimer(totalSecs, () => {
+                            showToast('Tempo scaduto! Passa alla presentazione.', 'warning');
+                            startPresentation();
+                        });
+                    }
+                }
+                else if (APP.simState.phase === 'presentation') {
+                    content.innerHTML = `
+                        <div style="text-align:center;">
+                            <div class="sim-phase-badge" style="background:rgba(52,211,153,0.12);color:var(--success);">
+                                <i class="ph ph-microphone-stage"></i> Fase di Presentazione
+                            </div>
+                            <div class="sim-timer" id="sim-timer">00:00</div>
+                            
+                            <div class="sim-topic-display">
+                                <div class="sim-topic-emoji">${topic.emoji}</div>
+                                <div class="sim-topic-name">${escapeHtml(topic.name)}</div>
+                            </div>
+                            <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:20px;">Esponi le connessioni interdisciplinari. Clicca "Ho finito" quando hai terminato.</p>
+                            
+                            <div class="glass-panel" style="padding:16px;border-radius:12px;margin-bottom:20px;text-align:left;">
+                                <h4 style="font-size:0.85rem;font-weight:700;margin-bottom:8px;color:var(--text-muted);">💡 Punti di connessione suggeriti:</h4>
+                                <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;">
+                                    <li style="font-size:0.84rem;padding-left:16px;position:relative;color:var(--text-secondary);"><span style="position:absolute;left:0;color:var(--color-sistemi);">→</span>Collega gli aspetti tecnici di Sistemi con gli altri argomenti</li>
+                                    <li style="font-size:0.84rem;padding-left:16px;position:relative;color:var(--text-secondary);"><span style="position:absolute;left:0;color:var(--color-inglese);">→</span>Cita autori e concetti inglesi rilevanti</li>
+                                    <li style="font-size:0.84rem;padding-left:16px;position:relative;color:var(--text-secondary);"><span style="position:absolute;left:0;color:var(--color-italiano);">→</span>Integra riferimenti letterari italiani</li>
+                                    <li style="font-size:0.84rem;padding-left:16px;position:relative;color:var(--text-secondary);"><span style="position:absolute;left:0;color:var(--color-info);">→</span>Mostra le applicazioni informatiche pratiche</li>
+                                </ul>
+                            </div>
+                            <button class="primary-btn" onclick="finishPresentation()" style="padding:14px 32px;font-size:1.05rem;margin-top:10px;">
+                                <i class="ph ph-check-circle"></i>Ho Finito
+                            </button>
+                        </div>`;
+                    startCountUp();
+                }
+                else if (APP.simState.phase === 'evaluation') {
+                    const title = isFormatA ? escapeHtml(topic.name) : 'Pratica a tempo';
+                    const emoji = isFormatA ? topic.emoji : '⏱️';
+                    content.innerHTML = `
+                        <div style="text-align:center;margin-bottom:24px;">
+                            <div class="sim-phase-badge" style="background:var(--primary-soft);color:var(--primary);">
+                                <i class="ph ph-clipboard-text"></i> Auto-Valutazione
+                            </div>
+                            <div style="font-size:4rem;margin:12px 0;">${emoji}</div>
+                            <h2 style="font-size:1.5rem;font-weight:700;">${title}</h2>
+                            <p style="font-size:0.85rem;color:var(--text-muted);margin-top:6px;">Valuta la tua prestazione complessiva su ciascun criterio (1-5)</p>
+                        </div>
+                        <div class="eval-form" style="max-width:400px;margin:0 auto;">
+                            <div class="eval-criterion">
+                                <label>📢 Chiarezza espositiva</label>
+                                <div class="eval-stars" data-criterion="clarity">${renderStars('clarity')}</div>
+                            </div>
+                            <div class="eval-criterion">
+                                <label>🔗 Completezza / Profondità</label>
+                                <div class="eval-stars" data-criterion="depth">${renderStars('depth')}</div>
+                            </div>
+                            <div class="eval-criterion">
+                                <label>📖 Uso di termini tecnici</label>
+                                <div class="eval-stars" data-criterion="terms">${renderStars('terms')}</div>
+                            </div>
+                            <div class="eval-criterion">
+                                <label>🧩 Coerenza complessiva</label>
+                                <div class="eval-stars" data-criterion="coherence">${renderStars('coherence')}</div>
+                            </div>
+                        </div>
+                        <div style="text-align:center;margin-top:32px;">
+                            <button class="primary-btn" onclick="submitEvaluation()" style="padding:14px 32px;font-size:1.05rem;">
+                                <i class="ph ph-paper-plane-tilt"></i>Invia Valutazione
+                            </button>
+                        </div>`;
+                }
+            }
+
+            function nextQuestion() {
+                APP.simState.currentQuestionIndex++;
+                if (APP.simState.currentQuestionIndex >= APP.simState.questions.length) {
+                    finishPresentation();
+                } else {
+                    renderSimPhase();
+                }
+            }
+
+            function renderStars(criterion) {
+                let html = '';
+                for (let i = 1; i <= 5; i++) {
+                    html += `<button class="eval-star" data-value="${i}" onclick="selectStar('${criterion}', ${i})">${i}</button>`;
+                }
+                return html;
+            }
+
+            function selectStar(criterion, value) {
+                const container = document.querySelector(`.eval-stars[data-criterion="${criterion}"]`);
+                container.querySelectorAll('.eval-star').forEach(s => {
+                    s.classList.toggle('active', parseInt(s.dataset.value) <= value);
+                });
+            }
+
+            function startTimer(totalSecs, onExpire) {
+                clearInterval(APP.simState.timerId);
+                let remaining = totalSecs;
+                const timerEl = document.getElementById('sim-timer');
+                if (!timerEl) return;
+
+                APP.simState.timerId = setInterval(() => {
+                    remaining--;
+                    const el = document.getElementById('sim-timer');
+                    if (!el) { clearInterval(APP.simState.timerId); return; }
+                    el.textContent = formatDuration(remaining);
+
+                    el.classList.remove('warning', 'danger');
+                    if (remaining <= 10) el.classList.add('danger');
+                    else if (remaining <= 30) el.classList.add('warning');
+
+                    if (remaining <= 0) {
+                        clearInterval(APP.simState.timerId);
+                        if (onExpire) onExpire();
+                    }
+                }, 1000);
+            }
+
+            function startCountUp() {
+                clearInterval(APP.simState.timerId);
+                let elapsed = 0;
+                APP.simState.timerId = setInterval(() => {
+                    elapsed++;
+                    const el = document.getElementById('sim-timer');
+                    if (!el) { clearInterval(APP.simState.timerId); return; }
+                    el.textContent = formatDuration(elapsed);
+                }, 1000);
+            }
+
+            function startPreparation() {
+                APP.simState.phase = 'preparation';
+                APP.simState.startTime = Date.now();
                 renderSimPhase();
             }
-        }
 
-        function renderStars(criterion) {
-            let html = '';
-            for (let i = 1; i <= 5; i++) {
-                html += `<button class="eval-star" data-value="${i}" onclick="selectStar('${criterion}', ${i})">${i}</button>`;
+            function startPresentation() {
+                clearInterval(APP.simState.timerId);
+                APP.simState.phase = 'presentation';
+                renderSimPhase();
             }
-            return html;
-        }
 
-        function selectStar(criterion, value) {
-            const container = document.querySelector(`.eval-stars[data-criterion="${criterion}"]`);
-            container.querySelectorAll('.eval-star').forEach(s => {
-                s.classList.toggle('active', parseInt(s.dataset.value) <= value);
-            });
-        }
-
-        function startTimer(totalSecs, onExpire) {
-            clearInterval(APP.simState.timerId);
-            let remaining = totalSecs;
-            const timerEl = document.getElementById('sim-timer');
-            if (!timerEl) return;
-
-            APP.simState.timerId = setInterval(() => {
-                remaining--;
-                const el = document.getElementById('sim-timer');
-                if (!el) { clearInterval(APP.simState.timerId); return; }
-                el.textContent = formatDuration(remaining);
-
-                el.classList.remove('warning', 'danger');
-                if (remaining <= 10) el.classList.add('danger');
-                else if (remaining <= 30) el.classList.add('warning');
-
-                if (remaining <= 0) {
-                    clearInterval(APP.simState.timerId);
-                    if (onExpire) onExpire();
+            function finishPresentation() {
+                clearInterval(APP.simState.timerId);
+                if (APP.simState.format !== 'A') {
+                    APP.simState.questions = APP.simState.questions.slice(0, APP.simState.currentQuestionIndex + 1);
                 }
-            }, 1000);
-        }
-
-        function startCountUp() {
-            clearInterval(APP.simState.timerId);
-            let elapsed = 0;
-            APP.simState.timerId = setInterval(() => {
-                elapsed++;
-                const el = document.getElementById('sim-timer');
-                if (!el) { clearInterval(APP.simState.timerId); return; }
-                el.textContent = formatDuration(elapsed);
-            }, 1000);
-        }
-
-        function startPreparation() {
-            APP.simState.phase = 'preparation';
-            APP.simState.startTime = Date.now();
-            renderSimPhase();
-        }
-
-        function startPresentation() {
-            clearInterval(APP.simState.timerId);
-            APP.simState.phase = 'presentation';
-            renderSimPhase();
-        }
-
-        function finishPresentation() {
-            clearInterval(APP.simState.timerId);
-            if (APP.simState.format !== 'A') {
-                APP.simState.questions = APP.simState.questions.slice(0, APP.simState.currentQuestionIndex + 1);
-            }
-            APP.simState.phase = 'evaluation';
-            renderSimPhase();
-        }
-
-        function cancelSimulation() {
-            clearInterval(APP.simState.timerId);
-            APP.simState.phase = null;
-            document.getElementById('sim-active-screen').style.display = 'none';
-            document.getElementById('sim-setup-screen').style.display = '';
-            showToast('Simulazione annullata', 'info');
-        }
-
-        function submitEvaluation() {
-            const scores = {};
-            const criteria = ['clarity', 'depth', 'terms', 'coherence'];
-            let allRated = true;
-            criteria.forEach(c => {
-                const container = document.querySelector(`.eval-stars[data-criterion="${c}"]`);
-                const active = container.querySelectorAll('.eval-star.active');
-                if (active.length > 0) {
-                    scores[c] = Math.max(...Array.from(active).map(s => parseInt(s.dataset.value)));
-                } else {
-                    allRated = false;
-                }
-            });
-
-            if (!allRated) {
-                showToast('Valuta tutti i criteri prima di inviare.', 'error');
-                return;
+                APP.simState.phase = 'evaluation';
+                renderSimPhase();
             }
 
-            const totalScore = Object.values(scores).reduce((a, b) => a + b, 0);
-
-            APP.simHistory.push({
-                format: APP.simState.format,
-                topicId: APP.simState.topicId,
-                questions: APP.simState.format !== 'A' ? APP.simState.questions : null,
-                date: Date.now(),
-                duration: APP.simState.format === 'A' ? APP.simState.durationA : APP.simState.durationBC,
-                practice: APP.simState.practice,
-                scores: scores,
-                notes: APP.simState.notes
-            });
-
-            if (APP.simState.format === 'A') {
-                const tid = APP.simState.topicId;
-                if (!APP.progress[tid]) APP.progress[tid] = { subjectStats: {} };
-                APP.progress[tid].coveredInSimulation = true;
-                APP.progress[tid].lastSimulationDate = Date.now();
-                logActivity('simulation', `Simulazione completata: ${APP.topics.find(t => t.id === tid)?.name || 'Argomento'} (${totalScore}/20)`);
-            } else {
-                logActivity('simulation', `Pratica a tempo completata (${totalScore}/20)`);
+            function cancelSimulation() {
+                clearInterval(APP.simState.timerId);
+                APP.simState.phase = null;
+                document.getElementById('sim-active-screen').style.display = 'none';
+                document.getElementById('sim-setup-screen').style.display = '';
+                showToast('Simulazione annullata', 'info');
             }
-            saveData();
 
-            const content = document.getElementById('sim-active-content');
-            const isFormatA = APP.simState.format === 'A';
-            const topic = isFormatA ? APP.topics.find(t => t.id === APP.simState.topicId) : null;
-            const emoji = isFormatA ? (topic ? topic.emoji : '📝') : '⏱️';
-            const title = isFormatA ? (topic ? escapeHtml(topic.name) : '') : 'Pratica a tempo';
-            
-            content.innerHTML = `
-                <div class="sim-result">
-                    <div class="sim-phase-badge" style="background:rgba(52,211,153,0.12);color:var(--success);">
-                        <i class="ph ph-trophy"></i> Simulazione Completata
-                    </div>
-                    <div style="font-size:4rem;margin:16px 0;">${emoji}</div>
-                    <h2 style="font-size:1.4rem;font-weight:700;margin-bottom:8px;">${title}</h2>
-                    <div class="sim-score-display gradient-text">${totalScore}/20</div>
-                    <div style="max-width:360px;margin:0 auto 20px;padding:16px;border-radius:12px;background:var(--card-bg);border:1px solid var(--card-border);font-size:0.9rem;line-height:1.5;">
-                        ${getFeedbackText(totalScore)}
-                    </div>
-                    <div style="display:flex;flex-direction:column;gap:8px;max-width:320px;margin:0 auto 20px;">
-                        ${Object.entries(scores).map(([k, v]) => {
-                            const labels = { clarity: '📢 Chiarezza', depth: '🔗 Connessioni/Completezza', terms: '📖 Termini', coherence: '🧩 Coerenza' };
-                            return `<div style="display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid var(--divider);font-size:0.9rem;background:rgba(0,0,0,0.1);border-radius:6px;">
-                                <span>${labels[k] || k}</span><strong style="color:var(--primary);">${v}/5</strong>
-                            </div>`;
-                        }).join('')}
-                    </div>
-                    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px;">
-                        <button class="primary-btn" onclick="navigate('simulation')"><i class="ph ph-arrow-left"></i>Torna alle Simulazioni</button>
-                        <button class="secondary-btn" onclick="startSimulation()"><i class="ph ph-arrows-clockwise"></i>Nuova Simulazione</button>
-                    </div>
-                </div>`;
-        }
+            function submitEvaluation() {
+                const scores = {};
+                const criteria = ['clarity', 'depth', 'terms', 'coherence'];
+                let allRated = true;
+                criteria.forEach(c => {
+                    const container = document.querySelector(`.eval-stars[data-criterion="${c}"]`);
+                    const active = container.querySelectorAll('.eval-star.active');
+                    if (active.length > 0) {
+                        scores[c] = Math.max(...Array.from(active).map(s => parseInt(s.dataset.value)));
+                    } else {
+                        allRated = false;
+                    }
+                });
 
-        /* ═══════════════════════════════════════
-           EXPORT / IMPORT / RESET
-           ═══════════════════════════════════════ */
-        function exportData() {
-            const exportObj = {
-                version: 3,
-                exportDate: new Date().toISOString(),
-                topics: APP.topics,
-                progress: APP.progress,
-                simHistory: APP.simHistory,
-                quizHistory: APP.quizHistory,
-                activityLog: APP.activityLog
-            };
-            const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: 'application/json' });
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = `maturitapp_backup_${new Date().toISOString().slice(0,10)}.json`;
-            a.click();
-            URL.revokeObjectURL(a.href);
-            showToast('Backup scaricato! 📦', 'success');
-        }
-
-        function importData() {
-            const inp = document.createElement('input');
-            inp.type = 'file'; inp.accept = '.json';
-            inp.onchange = e => {
-                const file = e.target.files[0]; if (!file) return;
-                const reader = new FileReader();
-                reader.onload = ev => {
-                    try {
-                        let data = JSON.parse(ev.target.result);
-                        if (Array.isArray(data)) {
-                            APP.topics = data;
-                        } else if (data.topics) {
-                            APP.topics = data.topics;
-                            if (data.progress) APP.progress = data.progress;
-                            if (data.simHistory) APP.simHistory = data.simHistory;
-                            if (data.quizHistory) APP.quizHistory = data.quizHistory;
-                            if (data.activityLog) APP.activityLog = data.activityLog;
-                        } else { throw new Error('Formato non valido'); }
-                        
-                        APP.topics.forEach(t => { if (!t.createdAt) t.createdAt = Date.now(); });
-                        if (!APP.progress.subjectStats) APP.progress.subjectStats = { sistemi: {correct:0,total:0}, inglese: {correct:0,total:0}, italiano: {correct:0,total:0}, info: {correct:0,total:0} };
-                        
-                        reindex();
-                        APP.flashcardState.order = APP.topics.map(t => t.id);
-                        APP.flashcardState.currentIndex = 0;
-                        saveSession(); saveData();
-                        logActivity('topic', 'Dati importati da backup');
-                        renderHome();
-                        showToast('Dati importati con successo! 📥', 'success');
-                    } catch (err) { showToast('Errore: file JSON non valido.', 'error'); }
-                };
-                reader.readAsText(file);
-            };
-            inp.click();
-        }
-
-        function resetData() {
-            showConfirm('Reset Dati', 'Sei sicuro di voler eliminare TUTTI i dati? Questa azione non è reversibile.', () => {
-                localStorage.removeItem('maturitapp_topics');
-                localStorage.removeItem('maturitapp_progress');
-                localStorage.removeItem('maturitapp_sim_history');
-                localStorage.removeItem('maturitapp_quiz_history');
-                localStorage.removeItem('maturitapp_activity');
-                sessionStorage.clear();
-                APP.topics = JSON.parse(JSON.stringify(defaultTopics));
-                APP.topics.forEach(t => t.createdAt = Date.now());
-                APP.progress = { subjectStats: { sistemi: {correct:0,total:0}, inglese: {correct:0,total:0}, italiano: {correct:0,total:0}, info: {correct:0,total:0} } };
-                APP.simHistory = [];
-                APP.quizHistory = [];
-                APP.activityLog = [];
-                APP.flashcardState = { currentIndex: 0, order: APP.topics.map(t => t.id), filter: 'all' };
-                APP.lastVisitedId = null;
-                reindex(); saveSession();
-                navigate('home');
-                showToast('Dati resettati! 🔄', 'success');
-            });
-        }
-
-        /* ═══════════════════════════════════════
-           KEYBOARD SHORTCUTS
-           ═══════════════════════════════════════ */
-        function setupKeyboard() {
-            document.addEventListener('keydown', e => {
-                if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
-                if (document.querySelector('dialog[open]')) {
-                    if (e.key === 'Escape') { document.querySelectorAll('dialog[open]').forEach(d => d.close()); }
+                if (!allRated) {
+                    showToast('Valuta tutti i criteri prima di inviare.', 'error');
                     return;
                 }
-                const fcActive = document.getElementById('view-flashcards').classList.contains('active');
-                if (!fcActive) return;
-                if (e.key === 'ArrowRight') nextFlashcard();
-                else if (e.key === 'ArrowLeft') prevFlashcard();
-                else if (e.key === 'r' || e.key === 'R') shuffleFlashcards();
-                else if (e.key === ' ') { e.preventDefault(); toggleFlashcardReveal(); }
-            });
-        }
 
-        /* ═══════════════════════════════════════
-           SERVICE WORKER
-           ═══════════════════════════════════════ */
-        function setupSW() {
-            if ('serviceWorker' in navigator) {
-                const swCode = `
-                    const CACHE = 'maturitapp-v4';
-                    self.addEventListener('install', e => {
-                        e.waitUntil(caches.open(CACHE).then(c => c.addAll([location.href])));
-                        self.skipWaiting();
-                    });
-                    self.addEventListener('activate', e => {
-                        e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))));
-                        self.clients.claim();
-                    });
-                    self.addEventListener('fetch', e => {
-                        e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(resp => {
-                            if (resp.ok) { const clone = resp.clone(); caches.open(CACHE).then(c => c.put(e.request, clone)); }
-                            return resp;
-                        }).catch(() => caches.match(e.request))));
-                    });`;
-                const blob = new Blob([swCode], { type: 'application/javascript' });
-                navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
+                const totalScore = Object.values(scores).reduce((a, b) => a + b, 0);
+
+                APP.simHistory.push({
+                    format: APP.simState.format,
+                    topicId: APP.simState.topicId,
+                    questions: APP.simState.format !== 'A' ? APP.simState.questions : null,
+                    date: Date.now(),
+                    duration: APP.simState.format === 'A' ? APP.simState.durationA : APP.simState.durationBC,
+                    practice: APP.simState.practice,
+                    scores: scores,
+                    notes: APP.simState.notes
+                });
+
+                if (APP.simState.format === 'A') {
+                    const tid = APP.simState.topicId;
+                    if (!APP.progress[tid]) APP.progress[tid] = { subjectStats: {} };
+                    APP.progress[tid].coveredInSimulation = true;
+                    APP.progress[tid].lastSimulationDate = Date.now();
+                    logActivity('simulation', `Simulazione completata: ${APP.topics.find(t => t.id === tid)?.name || 'Argomento'} (${totalScore}/20)`);
+                } else {
+                    logActivity('simulation', `Pratica a tempo completata (${totalScore}/20)`);
+                }
+                saveData();
+
+                const content = document.getElementById('sim-active-content');
+                const isFormatA = APP.simState.format === 'A';
+                const topic = isFormatA ? APP.topics.find(t => t.id === APP.simState.topicId) : null;
+                const emoji = isFormatA ? (topic ? topic.emoji : '📝') : '⏱️';
+                const title = isFormatA ? (topic ? escapeHtml(topic.name) : '') : 'Pratica a tempo';
+                
+                content.innerHTML = `
+                    <div class="sim-result">
+                        <div class="sim-phase-badge" style="background:rgba(52,211,153,0.12);color:var(--success);">
+                            <i class="ph ph-trophy"></i> Simulazione Completata
+                        </div>
+                        <div style="font-size:4rem;margin:16px 0;">${emoji}</div>
+                        <h2 style="font-size:1.4rem;font-weight:700;margin-bottom:8px;">${title}</h2>
+                        <div class="sim-score-display gradient-text">${totalScore}/20</div>
+                        <div style="max-width:360px;margin:0 auto 20px;padding:16px;border-radius:12px;background:var(--card-bg);border:1px solid var(--card-border);font-size:0.9rem;line-height:1.5;">
+                            ${getFeedbackText(totalScore)}
+                        </div>
+                        <div style="display:flex;flex-direction:column;gap:8px;max-width:320px;margin:0 auto 20px;">
+                            ${Object.entries(scores).map(([k, v]) => {
+                                const labels = { clarity: '📢 Chiarezza', depth: '🔗 Connessioni/Completezza', terms: '📖 Termini', coherence: '🧩 Coerenza' };
+                                return `<div style="display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid var(--divider);font-size:0.9rem;background:rgba(0,0,0,0.1);border-radius:6px;">
+                                    <span>${labels[k] || k}</span><strong style="color:var(--primary);">${v}/5</strong>
+                                </div>`;
+                            }).join('')}
+                        </div>
+                        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px;">
+                            <button class="primary-btn" onclick="navigate('simulation')"><i class="ph ph-arrow-left"></i>Torna alle Simulazioni</button>
+                            <button class="secondary-btn" onclick="startSimulation()"><i class="ph ph-arrows-clockwise"></i>Nuova Simulazione</button>
+                        </div>
+                    </div>`;
             }
-        }
 
-        /* ═══════════════════════════════════════
-           INITIALIZATION
-           ═══════════════════════════════════════ */
-        loadData();
-        setupKeyboard();
-        setupSW();
-        navigate('home');
-        updateThemeIcon();
+            /* ═══════════════════════════════════════
+               EXPORT / IMPORT / RESET
+               ═══════════════════════════════════════ */
+            function exportData() {
+                const exportObj = {
+                    version: 3,
+                    exportDate: new Date().toISOString(),
+                    topics: APP.topics,
+                    progress: APP.progress,
+                    simHistory: APP.simHistory,
+                    quizHistory: APP.quizHistory,
+                    activityLog: APP.activityLog
+                };
+                const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: 'application/json' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = `maturitapp_backup_${new Date().toISOString().slice(0,10)}.json`;
+                a.click();
+                URL.revokeObjectURL(a.href);
+                showToast('Backup scaricato! 📦', 'success');
+            }
 
-        Object.assign(window, {
-            navigate, toggleSidebar, toggleTheme, handleSearch, toggleFilter,
-            selectTopic, toggleTheory, explainAI, toggleFlashcardReveal,
-            nextFlashcard, prevFlashcard, shuffleFlashcards, restartFlashcards,
-            setFcFilter, setDifficulty, markReviewed,
-            startQuiz, startQuickQuiz, endQuiz, selectQuizNum, selectQuizSubject, nextQuizQuestion, handleQuizAnswer,
-            selectSimFormat, selectSimDuration, startSimulation, startPreparation, startPresentation,
-            finishPresentation, cancelSimulation, submitEvaluation, selectStar, nextQuestion,
-            showSimDetail,
-            openTopicModal, closeModal, saveTopic, deleteTopic,
-            exportData, importData, resetData,
-            APP
-        });
+            function importData() {
+                const inp = document.createElement('input');
+                inp.type = 'file'; inp.accept = '.json';
+                inp.onchange = e => {
+                    const file = e.target.files[0]; if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = ev => {
+                        try {
+                            let data = JSON.parse(ev.target.result);
+                            if (Array.isArray(data)) {
+                                APP.topics = data;
+                            } else if (data.topics) {
+                                APP.topics = data.topics;
+                                if (data.progress) APP.progress = data.progress;
+                                if (data.simHistory) APP.simHistory = data.simHistory;
+                                if (data.quizHistory) APP.quizHistory = data.quizHistory;
+                                if (data.activityLog) APP.activityLog = data.activityLog;
+                            } else { throw new Error('Formato non valido'); }
+                            
+                            APP.topics.forEach(t => { if (!t.createdAt) t.createdAt = Date.now(); });
+                            if (!APP.progress.subjectStats) APP.progress.subjectStats = { sistemi: {correct:0,total:0}, inglese: {correct:0,total:0}, italiano: {correct:0,total:0}, info: {correct:0,total:0} };
+                            
+                            reindex();
+                            APP.flashcardState.order = APP.topics.map(t => t.id);
+                            APP.flashcardState.currentIndex = 0;
+                            saveSession(); saveData();
+                            logActivity('topic', 'Dati importati da backup');
+                            renderHome();
+                            showToast('Dati importati con successo! 📥', 'success');
+                        } catch (err) { showToast('Errore: file JSON non valido.', 'error'); }
+                    };
+                    reader.readAsText(file);
+                };
+                inp.click();
+            }
 
-    })();
+            function resetData() {
+                showConfirm('Reset Dati', 'Sei sicuro di voler eliminare TUTTI i dati? Questa azione non è reversibile.', () => {
+                    localStorage.removeItem('maturitapp_topics');
+                    localStorage.removeItem('maturitapp_progress');
+                    localStorage.removeItem('maturitapp_sim_history');
+                    localStorage.removeItem('maturitapp_quiz_history');
+                    localStorage.removeItem('maturitapp_activity');
+                    sessionStorage.clear();
+                    APP.topics = JSON.parse(JSON.stringify(defaultTopics));
+                    APP.topics.forEach(t => t.createdAt = Date.now());
+                    APP.progress = { subjectStats: { sistemi: {correct:0,total:0}, inglese: {correct:0,total:0}, italiano: {correct:0,total:0}, info: {correct:0,total:0} } };
+                    APP.simHistory = [];
+                    APP.quizHistory = [];
+                    APP.activityLog = [];
+                    APP.flashcardState = { currentIndex: 0, order: APP.topics.map(t => t.id), filter: 'all' };
+                    APP.lastVisitedId = null;
+                    reindex(); saveSession();
+                    navigate('home');
+                    showToast('Dati resettati! 🔄', 'success');
+                });
+            }
+
+            /* ═══════════════════════════════════════
+               KEYBOARD SHORTCUTS
+               ═══════════════════════════════════════ */
+            function setupKeyboard() {
+                document.addEventListener('keydown', e => {
+                    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
+                    if (document.querySelector('dialog[open]')) {
+                        if (e.key === 'Escape') { document.querySelectorAll('dialog[open]').forEach(d => d.close()); }
+                        return;
+                    }
+                    const fcActive = document.getElementById('view-flashcards').classList.contains('active');
+                    if (!fcActive) return;
+                    if (e.key === 'ArrowRight') nextFlashcard();
+                    else if (e.key === 'ArrowLeft') prevFlashcard();
+                    else if (e.key === 'r' || e.key === 'R') shuffleFlashcards();
+                    else if (e.key === ' ') { e.preventDefault(); toggleFlashcardReveal(); }
+                });
+            }
+
+            /* ═══════════════════════════════════════
+               SERVICE WORKER — RIMOSSO (evita errore file://)
+               ═══════════════════════════════════════ */
+
+            /* ═══════════════════════════════════════
+               INITIALIZATION
+               ═══════════════════════════════════════ */
+            loadData();
+            setupKeyboard();
+            navigate('home');
+            updateThemeIcon();
+
+            /* ═══════════════════════════════════════
+               ESPONI TUTTE LE FUNZIONI AL CONTESTO GLOBALE
+               ═══════════════════════════════════════ */
+            window.navigate = navigate;
+            window.toggleSidebar = toggleSidebar;
+            window.toggleTheme = toggleTheme;
+            window.handleSearch = handleSearch;
+            window.toggleFilter = toggleFilter;
+            window.selectTopic = selectTopic;
+            window.toggleTheory = toggleTheory;
+            window.explainAI = explainAI;
+            window.toggleFlashcardReveal = toggleFlashcardReveal;
+            window.nextFlashcard = nextFlashcard;
+            window.prevFlashcard = prevFlashcard;
+            window.shuffleFlashcards = shuffleFlashcards;
+            window.restartFlashcards = restartFlashcards;
+            window.setFcFilter = setFcFilter;
+            window.setDifficulty = setDifficulty;
+            window.markReviewed = markReviewed;
+            window.startQuiz = startQuiz;
+            window.startQuickQuiz = startQuickQuiz;
+            window.endQuiz = endQuiz;
+            window.selectQuizNum = selectQuizNum;
+            window.selectQuizSubject = selectQuizSubject;
+            window.nextQuizQuestion = nextQuizQuestion;
+            window.handleQuizAnswer = handleQuizAnswer;
+            window.selectSimFormat = selectSimFormat;
+            window.selectSimDuration = selectSimDuration;
+            window.startSimulation = startSimulation;
+            window.startPreparation = startPreparation;
+            window.startPresentation = startPresentation;
+            window.finishPresentation = finishPresentation;
+            window.cancelSimulation = cancelSimulation;
+            window.submitEvaluation = submitEvaluation;
+            window.selectStar = selectStar;
+            window.nextQuestion = nextQuestion;
+            window.showSimDetail = showSimDetail;
+            window.openTopicModal = openTopicModal;
+            window.closeModal = closeModal;
+            window.saveTopic = saveTopic;
+            window.deleteTopic = deleteTopic;
+            window.exportData = exportData;
+            window.importData = importData;
+            window.resetData = resetData;
+            window.APP = APP;
+
+        })();
     </script>
 </body>
 </html>
